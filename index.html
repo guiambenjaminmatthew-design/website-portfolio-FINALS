@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benjamin Matthew R. Guiam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Benjamin Matthew R. Guiam, first-year BS Entertainment & Multimedia Computing student at CIIT, majoring in Gamification and Design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a golden-hour sky that climbs from an arched doorway hero, down through warm story panels, and settles into a wine-red night footer. */
+:root {
+  --sun: #f2d830;
+  --coral: #dc7562;
+  --flame: #fa383f;
+  --wine: #5b1626;
+  --ink: #2a0f16;
+  --ink-soft: #6b3a42;
+  --paper: #fff4ee;
+  --card: #ffffff;
+  --line: #f1d3c8;
+  --sky-top: #f7a48e;
+  --sky-mid: #ffcf9e;
+  --cloud: rgba(255, 255, 255, .85);
+  --on-wine: #fff4ee;
+  --wine-soft: #f3c9be;
+  --display: "Young Serif", "Georgia", "Times New Roman", serif;
+  --body: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.4rem);
+  --radius-big: 28px;
+  --radius: 18px;
+  --max: 1160px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #fdeee6; --ink-soft: #e6bfb5; --paper: #1d0a10; --card: #2a1118; --line: #4a222b;
+    --sky-top: #6b2230; --sky-mid: #3a1420; --cloud: rgba(255, 220, 200, .10);
+    --wine: #3d0e19; --on-wine: #fff4ee; --wine-soft: #f3c9be; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #fdeee6; --ink-soft: #e6bfb5; --paper: #1d0a10; --card: #2a1118; --line: #4a222b;
+  --sky-top: #6b2230; --sky-mid: #3a1420; --cloud: rgba(255, 220, 200, .10);
+  --wine: #3d0e19; --on-wine: #fff4ee; --wine-soft: #f3c9be; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: var(--step-0); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+main { overflow-x: clip; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--sun); color: #2a0f16; padding: 8px 14px; border-radius: 999px; z-index: 100; }
+.skip:focus { left: 16px; }
+
+.wrap {
+  max-width: var(--max); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: clamp(56px, 8vw, 104px); }
+.section-head { display: grid; gap: 14px; max-width: 640px; margin-bottom: clamp(28px, 4vw, 48px); }
+.section-head h2 { font-size: var(--step-3); }
+.section-head p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
+.squiggle { display: block; width: 120px; height: 12px; color: var(--flame); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 6px 8px 6px 22px; border-radius: 999px; font-weight: 600; text-decoration: none;
+  font-size: var(--step-0); transition: transform .15s ease, background-color .15s ease;
+  cursor: pointer; border: 0; font-family: inherit;
+}
+.btn .knob { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.btn-primary { background: var(--sun); color: #2a0f16; }
+.btn-primary .knob { background: #2a0f16; color: var(--sun); }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); padding-right: 22px; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 12px; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%;
+  background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(12px);
+  border-radius: 999px; padding: 8px 8px 8px 10px; box-shadow: 0 6px 24px rgba(91, 22, 38, .12);
+}
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+.mark svg { width: 40px; height: 40px; flex: none; }
+.mark span { font-family: var(--display); font-size: 1.05rem; white-space: nowrap; }
+.nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { display: block; padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: var(--step--1); font-weight: 500; }
+.nav ul a:hover { background: color-mix(in srgb, var(--sun) 45%, transparent); }
+.nav .btn { min-height: 44px; padding: 4px 18px; font-size: var(--step--1); }
+@media (max-width: 960px) { .nav ul { display: none; } }
+@media (max-width: 420px) { .mark span { display: none; } }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse 30% 9% at 12% 34%, var(--cloud), transparent 70%),
+    radial-gradient(ellipse 24% 7% at 86% 22%, var(--cloud), transparent 70%),
+    radial-gradient(ellipse 40% 10% at 70% 88%, var(--cloud), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--paper) 100%);
+  margin-top: calc(-1 * (env(safe-area-inset-top, 0px) + 80px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
+  padding-bottom: 40px;
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 64px); align-items: end; }
+.hero-copy { display: grid; gap: 22px; padding-bottom: 32px; min-width: 0; }
+.hero-kicker { font-weight: 600; color: var(--ink-soft); font-size: var(--step-0); }
+.hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.hero h1 .name-line { display: block; }
+.hero-lede { font-size: var(--step-1); max-width: 34ch; line-height: 1.5; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.doorway { position: relative; justify-self: center; width: min(100%, 420px); }
+.doorway .sun {
+  position: absolute; width: 58%; aspect-ratio: 1; border-radius: 50%; left: -16%; top: -6%;
+  background: radial-gradient(circle, #fff6b8 0%, var(--sun) 45%, rgba(242, 216, 48, 0) 70%);
+  animation: rise 1.4s cubic-bezier(.2, .8, .2, 1) both;
+}
+.doorway .frame {
+  position: relative; border-radius: 999px 999px 26px 26px; overflow: hidden; aspect-ratio: 3 / 4.2;
+  border: 10px solid var(--paper); box-shadow: 0 24px 60px rgba(91, 22, 38, .28); background: var(--wine);
+}
+.doorway .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.doorway .tag {
+  position: absolute; right: -6px; bottom: 34px; background: var(--flame); color: #2a0f16; font-weight: 700;
+  padding: 10px 16px; border-radius: 14px; transform: rotate(-4deg); font-size: var(--step--1);
+  box-shadow: 0 10px 24px rgba(91, 22, 38, .25);
+}
+@keyframes rise { from { transform: translateY(40%); opacity: .3; } to { transform: none; opacity: 1; } }
+
+.facts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 40px;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.fact { padding: 18px 18px 4px 0; display: grid; gap: 4px; }
+.fact b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); line-height: 1.1; }
+.fact span { color: var(--ink-soft); font-size: var(--step--1); }
+
+/* Hobby staircase */
+.stairs { padding-block: 24px 8px; }
+.stairs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.step {
+  border-radius: var(--radius); padding: 18px; display: grid; gap: 28px; align-content: space-between;
+  color: #2a0f16; min-height: 150px;
+}
+.step svg { width: 34px; height: 34px; }
+.step b { font-weight: 600; font-size: var(--step-0); line-height: 1.3; }
+.step:nth-child(1) { background: var(--sun); min-height: 150px; }
+.step:nth-child(2) { background: var(--coral); min-height: 190px; }
+.step:nth-child(3) { background: var(--flame); min-height: 230px; }
+.step:nth-child(4) { background: var(--wine); color: var(--on-wine); min-height: 270px; }
+.stairs-caption { margin-top: 14px; color: var(--ink-soft); font-size: var(--step--1); }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.about-photo { position: relative; border-radius: var(--radius-big); overflow: hidden; aspect-ratio: 4 / 5; background: var(--wine); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.35); transform-origin: 50% 22%; }
+.about-photo blockquote {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 16px 18px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px);
+  border-radius: var(--radius); font-family: var(--display); font-size: var(--step-1); line-height: 1.3;
+}
+.about-copy { display: grid; gap: 20px; min-width: 0; }
+.about-copy h2 { font-size: var(--step-3); }
+.about-copy p { font-size: var(--step-1); line-height: 1.55; max-width: 56ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
+.chips li { padding: 6px 14px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-size: var(--step--1); font-weight: 500; }
+
+/* Education timeline */
+.edu { background: var(--card); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 12px; right: 12px; top: 13px; height: 3px;
+  background: linear-gradient(90deg, var(--sun), var(--coral), var(--flame), var(--wine));
+  border-radius: 3px;
+}
+.stop { position: relative; display: grid; gap: 8px; align-content: start; padding-top: 44px; min-width: 0; }
+.stop::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--paper); border: 5px solid var(--dot, var(--sun));
+}
+.stop:nth-child(2) { --dot: var(--coral); }
+.stop:nth-child(3) { --dot: var(--flame); }
+.stop:nth-child(4) { --dot: var(--wine); }
+.stop:nth-child(4)::before { background: var(--sun); }
+.stop .when { font-weight: 600; font-size: var(--step--1); color: var(--ink-soft); }
+.stop h3 { font-size: var(--step-1); line-height: 1.25; }
+.stop p { color: var(--ink-soft); font-size: var(--step--1); }
+.stop .badge { justify-self: start; margin-top: 4px; background: var(--sun); color: #2a0f16; border-radius: 999px; padding: 3px 12px; font-size: var(--step--1); font-weight: 600; }
+
+/* Strengths */
+.str-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.str { border-radius: var(--radius-big); padding: 22px; display: grid; gap: 10px; align-content: start; color: #2a0f16; min-width: 0; }
+.str .rank { display: flex; align-items: baseline; gap: 10px; }
+.str .rank b { font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1; }
+.str .rank span { font-size: var(--step--1); font-weight: 600; opacity: .8; }
+.str h3 { font-size: var(--step-2); }
+.str p { font-size: var(--step-0); line-height: 1.5; }
+.str:nth-child(1) { grid-column: span 3; background: var(--sun); }
+.str:nth-child(2) { grid-column: span 3; background: var(--coral); }
+.str:nth-child(3) { grid-column: span 2; background: var(--flame); }
+.str:nth-child(4) { grid-column: span 2; background: var(--wine); color: var(--on-wine); }
+.str:nth-child(5) { grid-column: span 2; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+
+.growing { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 56px); }
+.growing-head { display: grid; gap: 12px; align-content: start; }
+.growing-head h3 { font-size: var(--step-2); }
+.growing-head p { color: var(--ink-soft); }
+.grow-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.grow-list li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 0; border-top: 1.5px dashed var(--line); }
+.grow-list li:last-child { border-bottom: 1.5px dashed var(--line); }
+.grow-list .r { font-family: var(--display); font-size: var(--step-2); color: var(--coral); line-height: 1; }
+.grow-list h4 { margin: 0 0 4px; font-size: var(--step-1); font-weight: 600; }
+.grow-list h4 small { font-weight: 500; color: var(--ink-soft); font-size: var(--step--1); margin-left: 6px; }
+.grow-list p { color: var(--ink-soft); }
+.source { margin-top: 18px; font-size: var(--step--1); color: var(--ink-soft); }
+
+/* Values */
+.values { background: linear-gradient(180deg, var(--paper), color-mix(in srgb, var(--sky-mid) 55%, var(--paper)) 60%, var(--paper)); }
+.val-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.val {
+  display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 24px; align-items: center;
+  background: var(--card); border-radius: var(--radius-big); padding: 22px 26px;
+}
+.val h3 { font-size: var(--step-3); display: flex; align-items: center; gap: 14px; }
+.val h3 i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--c, var(--sun)); }
+.val:nth-child(2) { --c: var(--coral); }
+.val:nth-child(3) { --c: var(--flame); }
+.val:nth-child(4) { --c: var(--wine); }
+.val:nth-child(5) { --c: var(--sun); }
+.val p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); }
+
+/* Vision & mission */
+.vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.vm { border-radius: var(--radius-big); padding: clamp(28px, 4vw, 48px); display: grid; gap: 20px; align-content: space-between; min-height: 340px; position: relative; overflow: hidden; }
+.vm .label { font-weight: 600; font-size: var(--step-0); }
+.vm blockquote { margin: 0; font-family: var(--display); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.25; position: relative; }
+.vm-vision { background: linear-gradient(160deg, var(--sky-top), var(--sky-mid)); color: var(--ink); }
+.vm-vision::after {
+  content: ""; position: absolute; width: 220px; aspect-ratio: 1; border-radius: 50%; right: -60px; top: -60px;
+  background: radial-gradient(circle, #fff6b8 0%, var(--sun) 45%, rgba(242, 216, 48, 0) 70%);
+}
+.vm-mission { background: var(--wine); color: var(--on-wine); }
+.vm-mission .label { color: var(--sun); }
+
+/* Achievements */
+.ach-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ach { background: var(--card); border-radius: var(--radius-big); padding: 24px; display: grid; gap: 12px; align-content: start; box-shadow: inset 0 0 0 2px var(--line); }
+.ach .medal { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: #2a0f16; }
+.ach .medal svg { width: 28px; height: 28px; }
+.ach .when { font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); }
+.ach h3 { font-size: var(--step-2); }
+.ach p { color: var(--ink-soft); font-size: var(--step--1); }
+.ach.big { background: var(--flame); box-shadow: none; color: #2a0f16; }
+.ach.big .when, .ach.big p { color: #2a0f16; }
+.ach.big .medal { background: #2a0f16; color: var(--sun); }
+
+/* Projects */
+.proj { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.card-shot { position: relative; justify-self: center; width: min(88%, 400px); }
+.card-shot img { border-radius: 16px; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(-3deg); transition: transform .3s ease; }
+.card-shot a:hover img { transform: rotate(0deg) scale(1.02); }
+.proj-copy { display: grid; gap: 18px; min-width: 0; }
+.proj-copy .kind { font-weight: 600; color: var(--ink-soft); }
+.proj-copy h3 { font-size: var(--step-3); }
+.proj-copy > p { font-size: var(--step-1); line-height: 1.5; }
+.attrs { display: grid; gap: 8px; max-width: 360px; }
+.attr { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-bottom: 8px; border-bottom: 1.5px dashed var(--line); }
+.stars { display: flex; gap: 3px; }
+.stars svg { width: 18px; height: 18px; }
+.stars .on { fill: var(--sun); stroke: #b89a00; }
+.stars .off { fill: none; stroke: var(--ink-soft); }
+.abilities { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.abilities li { padding-left: 18px; position: relative; }
+.abilities li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--flame); }
+.soon {
+  margin-top: clamp(32px, 5vw, 56px); border-radius: var(--radius-big); border: 2px dashed var(--line);
+  padding: 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+}
+.soon b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); }
+.soon p { color: var(--ink-soft); max-width: 52ch; }
+
+/* Contact */
+.contact { background: var(--wine); color: var(--on-wine); position: relative; overflow: hidden; padding-bottom: 32px; }
+.contact::before {
+  content: ""; position: absolute; width: 520px; aspect-ratio: 1; border-radius: 50%; right: -160px; bottom: -280px;
+  background: radial-gradient(circle, rgba(242, 216, 48, .55) 0%, rgba(250, 56, 63, .35) 40%, rgba(91, 22, 38, 0) 70%);
+}
+.contact .wrap { position: relative; }
+.contact h2 { font-size: var(--step-4); }
+.contact .lede { font-size: var(--step-1); color: var(--wine-soft); max-width: 46ch; margin-top: 16px; }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+.link-card {
+  display: grid; gap: 6px; padding: 20px; border-radius: var(--radius); text-decoration: none;
+  background: rgba(255, 244, 238, .08); box-shadow: inset 0 0 0 1.5px rgba(255, 244, 238, .18); min-width: 0;
+}
+a.link-card:hover { background: rgba(255, 244, 238, .14); }
+.link-card .ic { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--sun); }
+.link-card svg { width: 26px; height: 26px; }
+.link-card span { color: var(--wine-soft); font-size: var(--step--1); }
+.link-card b { font-size: var(--step-1); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.copy-btn {
+  background: var(--sun); color: #2a0f16; border: 0; border-radius: 999px; padding: 6px 14px; min-height: 36px;
+  font: 600 var(--step--1) var(--body); cursor: pointer;
+}
+.foot { margin-top: 64px; padding-top: 20px; border-top: 1.5px solid rgba(255, 244, 238, .18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--wine-soft); font-size: var(--step--1); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .proj, .growing, .vm-grid { grid-template-columns: 1fr; }
+  .hero-copy { padding-bottom: 0; }
+  .doorway { width: min(100%, 340px); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .timeline::before { display: none; }
+  .str-grid { grid-template-columns: 1fr 1fr; }
+  .str:nth-child(n) { grid-column: span 1; }
+  .str:nth-child(5) { grid-column: span 2; }
+  .ach-grid, .links { grid-template-columns: 1fr 1fr; }
+  .val { grid-template-columns: 1fr; gap: 8px; }
+  .about-photo { max-width: 440px; }
+}
+@media (max-width: 560px) {
+  .stairs-row { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(n) { min-height: 130px; }
+  .timeline, .str-grid, .ach-grid, .links { grid-template-columns: 1fr; }
+  .str:nth-child(5) { grid-column: span 1; }
+  .vm { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="mark" href="#top" aria-label="Benjamin Matthew R. Guiam, back to top">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#5b1626"/>
+          <circle cx="29" cy="11" r="6" fill="#f2d830"/>
+          <text x="19" y="27" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="17" fill="#fff4ee">BG</text>
+        </svg>
+        <span>Benjamin Guiam</span>
+      </a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#strengths">Strengths</a></li>
+        <li><a href="#values">Values</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Gamification &amp; Design student at CIIT</p>
+          <h1><span class="name-line">Benjamin Matthew</span><span class="name-line">R. Guiam</span></h1>
+          <p class="hero-lede">With a gentle heart comes a strong purpose. I lead with kindness, and I'm learning to design games and experiences that bring people together.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#about">Read my story
+              <span class="knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+            </a>
+            <a class="btn btn-ghost" href="#projects">See my projects</a>
+          </div>
+        </div>
+        <div class="doorway">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="frame">
+            <img src="assets/benjamin.webp" width="848" height="1264" alt="Benjamin smiling in a red graduation gown and silver Batch 2026 stole, holding his cap, in front of a stage lined with flowers.">
+          </div>
+          <p class="tag">Batch 2026 graduate</p>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>1st year</b><span>BS Entertainment &amp; Multimedia Computing</span></div>
+        <div class="fact"><b>Gamification</b><span>and Design major at CIIT</span></div>
+        <div class="fact"><b>3 awards</b><span>in Practical Research, Grades 11 and 12</span></div>
+        <div class="fact"><b>Honor student</b><span>Grade 10, Torch of Life Academy</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stairs" aria-label="What I do for fun">
+    <div class="wrap">
+      <div class="stairs-row">
+        <div class="step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.622 17.897-10.68-2.913"/><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/></svg>
+          <b>Painting Warhammer 40k miniatures</b>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+          <b>Playing video games</b>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <b>Reading comics</b>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
+          <b>Watching movies</b>
+        </div>
+      </div>
+      <p class="stairs-caption">What I'm into outside of class.</p>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <figure class="about-photo" style="margin:0">
+        <img src="assets/benjamin.webp" width="848" height="1264" alt="Close-up of Benjamin smiling at his senior high graduation." loading="lazy">
+        <blockquote>“I try to be someone people can approach when they need someone to listen.”</blockquote>
+      </figure>
+      <div class="about-copy">
+        <h2>Hi, I'm Benjamin.</h2>
+        <svg class="squiggle" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-8 28 0"/></svg>
+        <p>I'm someone who puts being helpful and kind first, and I value real connection with people.</p>
+        <p>I'm a first-year student taking a BS in Entertainment &amp; Multimedia Computing at CIIT, majoring in Gamification and Design.</p>
+        <p>When I'm not studying, you'll find me painting Warhammer 40k miniatures, playing video games, reading comics or watching movies.</p>
+        <ul class="chips" aria-label="Interests">
+          <li>Game design</li><li>Warhammer 40k</li><li>Video games</li><li>Comics</li><li>Movies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="edu" id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Educational background</h2>
+        <p>From grade school in Quezon City to game design at CIIT.</p>
+      </div>
+      <ol class="timeline">
+        <li class="stop">
+          <span class="when">Grades 1 to 3</span>
+          <h3>Claret School of Quezon City</h3>
+          <p>Elementary</p>
+        </li>
+        <li class="stop">
+          <span class="when">Grades 4 to 10</span>
+          <h3>Torch of Life Academy</h3>
+          <p>Elementary and junior high school</p>
+          <span class="badge">Honor student, Grade 10</span>
+        </li>
+        <li class="stop">
+          <span class="when">Grades 11 and 12 · Batch 2026</span>
+          <h3>Claret School of Quezon City</h3>
+          <p>Senior high school</p>
+          <span class="badge">3 research awards</span>
+        </li>
+        <li class="stop">
+          <span class="when">Now · 1st year</span>
+          <h3>CIIT College of Arts and Technology</h3>
+          <p>BS Entertainment &amp; Multimedia Computing, major in Gamification and Design</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="strengths">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Strengths and weaknesses</h2>
+        <p>My results from the VIA Character Strengths Survey, which ranks 24 character strengths from strongest to least developed.</p>
+      </div>
+      <div class="str-grid">
+        <article class="str">
+          <div class="rank"><b>1</b><span>Humanity</span></div>
+          <h3>Kindness</h3>
+          <p>Doing favors and good deeds for others; helping them; taking care of them.</p>
+        </article>
+        <article class="str">
+          <div class="rank"><b>2</b><span>Humanity</span></div>
+          <h3>Love</h3>
+          <p>Valuing close relations with others, in particular those in which sharing and caring are reciprocated; being close to people.</p>
+        </article>
+        <article class="str">
+          <div class="rank"><b>3</b><span>Transcendence</span></div>
+          <h3>Appreciation of Beauty &amp; Excellence</h3>
+          <p>Noticing and appreciating beauty, excellence and skilled performance in every part of life, from nature to art to mathematics to science.</p>
+        </article>
+        <article class="str">
+          <div class="rank"><b>4</b><span>Justice</span></div>
+          <h3>Teamwork</h3>
+          <p>Working well as a member of a group or team; being loyal to the group; doing one's share.</p>
+        </article>
+        <article class="str">
+          <div class="rank"><b>5</b><span>Justice</span></div>
+          <h3>Fairness</h3>
+          <p>Treating all people the same according to notions of fairness and justice; giving everyone a fair chance.</p>
+        </article>
+      </div>
+
+      <div class="growing">
+        <div class="growing-head">
+          <h3>Where I'm still growing</h3>
+          <p>These four ranked lowest of my 24 strengths. I see them as my weaknesses, and as the areas I want to build up next.</p>
+        </div>
+        <ul class="grow-list">
+          <li><span class="r">21</span><div><h4>Spirituality <small>Transcendence</small></h4><p>Having coherent beliefs about the higher purpose and meaning of life, and knowing where one fits within the larger scheme.</p></div></li>
+          <li><span class="r">22</span><div><h4>Creativity <small>Wisdom</small></h4><p>Thinking of new and productive ways to conceptualize and do things, including but not limited to artistic work.</p></div></li>
+          <li><span class="r">23</span><div><h4>Bravery <small>Courage</small></h4><p>Not shrinking from threat, challenge, difficulty or pain; speaking up for what's right even when there's opposition.</p></div></li>
+          <li><span class="r">24</span><div><h4>Leadership <small>Justice</small></h4><p>Encouraging a group to get things done while keeping good relations within it; organizing group activities and seeing that they happen.</p></div></li>
+        </ul>
+      </div>
+      <p class="source">Source: VIA Character Strengths Survey, <a href="https://www.viacharacter.org" target="_blank" rel="noopener">viacharacter.org</a>.</p>
+    </div>
+  </section>
+
+  <section class="values" id="values">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Personal values and guiding principles</h2>
+        <p>The five things I try to live by every day.</p>
+      </div>
+      <ul class="val-list">
+        <li class="val"><h3><i aria-hidden="true"></i>Kindness</h3><p>I believe in treating others with kindness and making people feel welcomed, appreciated and comfortable, even through the smallest gestures.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Empathy</h3><p>I value understanding other people's feelings and perspectives, and I try to be someone others can approach when they need someone to listen.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Loyalty</h3><p>I believe in standing by the people I care about, building meaningful friendships, and being someone others can depend on.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Humility</h3><p>I believe in staying grounded, acknowledging that I still have room to grow, and treating everyone with equal respect regardless of their background or achievements.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Personal growth</h3><p>I value becoming a better version of myself, learning from my experiences, accepting my shortcomings, and continuously working toward the person I aspire to be.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="vision">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Personal vision and mission</h2>
+      </div>
+      <div class="vm-grid">
+        <article class="vm vm-vision">
+          <h3 class="label">My vision</h3>
+          <blockquote>“To become a kind, dependable, and inspiring person who makes a positive difference in the lives of others, creating an environment where everyone feels safe, valued, and accepted.”</blockquote>
+        </article>
+        <article class="vm vm-mission">
+          <h3 class="label">My mission</h3>
+          <blockquote>“To lead with kindness, empathy, and humility while continuously improving myself, building meaningful relationships, and offering support to those around me.”</blockquote>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="edu" id="achievements">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Achievements and milestones</h2>
+        <p>Recognition I've earned in junior and senior high school.</p>
+      </div>
+      <div class="ach-grid">
+        <article class="ach">
+          <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+          <span class="when">Grade 10</span>
+          <h3>Honor student</h3>
+          <p>Torch of Life Academy</p>
+        </article>
+        <article class="ach">
+          <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <span class="when">Grade 11</span>
+          <h3>Best Interview</h3>
+          <p>Practical Research 1, Claret School of Quezon City</p>
+        </article>
+        <article class="ach">
+          <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <span class="when">Grade 11</span>
+          <h3>Best Research</h3>
+          <p>Practical Research 1, Claret School of Quezon City</p>
+        </article>
+        <article class="ach big">
+          <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <span class="when">Grade 12</span>
+          <h3>Best in Research</h3>
+          <p>Claret School of Quezon City, Batch 2026</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>Things I've made at CIIT.</p>
+      </div>
+      <div class="proj">
+        <div class="card-shot">
+          <a href="assets/odysseus-card-full.webp" target="_blank" rel="noopener" aria-label="Open the full-size Odysseus trading card">
+            <img src="assets/odysseus-card.webp" width="820" height="1061" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with a sun, a bear and a knight. It lists core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy">
+          </a>
+        </div>
+        <div class="proj-copy">
+          <p class="kind">Trading card design · Made in Canva</p>
+          <h3>Odysseus: myself as a trading card</h3>
+          <p>I turned myself into a collectible character card, with my real traits as stats and abilities. The card's motto is the idea behind this whole site: with a gentle heart comes a strong purpose.</p>
+          <div class="attrs" aria-label="Core attributes">
+            <div class="attr"><span>Kindness</span><span class="stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div>
+            <div class="attr"><span>Perseverance</span><span class="stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div>
+            <div class="attr"><span>Adaptability</span><span class="stars" role="img" aria-label="4 out of 5"><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" class="off" stroke-width="1.5"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div>
+          </div>
+          <ul class="abilities" aria-label="Special abilities">
+            <li><b>Gentle Heart:</b> approaches others with empathy, patience and understanding.</li>
+            <li><b>Unbreakable Resolve:</b> faces challenges with determination and a willingness to learn.</li>
+            <li><b>Adaptable Mind:</b> takes on new responsibilities and adjusts to unfamiliar situations.</li>
+          </ul>
+          <div><a class="btn btn-ghost" href="assets/odysseus-card-full.webp" target="_blank" rel="noopener">View the full card</a></div>
+        </div>
+      </div>
+      <div class="soon">
+        <b>More projects on the way</b>
+        <p>I'm adding new work from my Gamification and Design classes as I finish it. Check back soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's connect.</h2>
+      <p class="lede">Whether it's a class project, a game idea or a chat about miniatures, I'd love to hear from you.</p>
+      <div class="links">
+        <div class="link-card">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <button class="copy-btn" type="button" id="copy-phone" data-copy="09669574156">Copy number</button>
+          </div>
+          <span>Phone</span>
+          <b id="phone-text">0966 957 4156</b>
+        </div>
+        <a class="link-card" href="https://www.instagram.com/odyzzeuz233/" target="_blank" rel="noopener">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+          <span>Instagram</span>
+          <b>@odyzzeuz233</b>
+        </a>
+        <a class="link-card" href="https://www.facebook.com/search/top?q=Benjamin%20Matthew%20Guiam" target="_blank" rel="noopener">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <span>Facebook</span>
+          <b>Benjamin Matthew Guiam</b>
+        </a>
+      </div>
+      <div class="foot">
+        <span>© 2026 Benjamin Matthew R. Guiam</span>
+        <span>With a gentle heart comes a strong purpose.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-phone');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var value = btn.getAttribute('data-copy');
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy number'; }, 2000); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('phone-text'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press Ctrl+C';
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
