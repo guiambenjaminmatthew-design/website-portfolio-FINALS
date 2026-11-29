@@ -15,6 +15,7 @@
   --sun: #f2d830;
   --coral: #dc7562;
   --flame: #fa383f;
+  --flame-deep: #c41e2a;
   --wine: #5b1626;
   --ink: #2a0f16;
   --ink-soft: #6b3a42;
@@ -143,7 +144,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .doorway .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .doorway .tag {
-  position: absolute; right: -6px; bottom: 34px; background: var(--flame); color: #2a0f16; font-weight: 700;
+  position: absolute; right: -6px; bottom: 34px; background: var(--flame-deep); color: #ffffff; font-weight: 700;
   padding: 10px 16px; border-radius: 14px; transform: rotate(-4deg); font-size: var(--step--1);
   box-shadow: 0 10px 24px rgba(91, 22, 38, .25);
 }
@@ -168,7 +169,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .step b { font-weight: 600; font-size: var(--step-0); line-height: 1.3; }
 .step:nth-child(1) { background: var(--sun); min-height: 150px; }
 .step:nth-child(2) { background: var(--coral); min-height: 190px; }
-.step:nth-child(3) { background: var(--flame); min-height: 230px; }
+.step:nth-child(3) { background: var(--flame-deep); color: #ffffff; min-height: 230px; }
 .step:nth-child(4) { background: var(--wine); color: var(--on-wine); min-height: 270px; }
 .stairs-caption { margin-top: 14px; color: var(--ink-soft); font-size: var(--step--1); }
 a.step { text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
@@ -186,7 +187,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 }
 .tab[data-k="drawing"] { --tc: var(--sun); --tc-ink: #2a0f16; }
 .tab[data-k="games"] { --tc: var(--coral); --tc-ink: #2a0f16; }
-.tab[data-k="comics"] { --tc: var(--flame); --tc-ink: #2a0f16; }
+.tab[data-k="comics"] { --tc: var(--flame-deep); --tc-ink: #ffffff; }
 .tab[data-k="movies"] { --tc: var(--wine); --tc-ink: var(--on-wine); }
 .tab[aria-selected="true"] { background: var(--tc); color: var(--tc-ink); box-shadow: none; }
 .js .panel:not(.active) { display: none; }
@@ -215,7 +216,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .cover.ph::after {
   content: attr(data-n); position: absolute; right: -4px; top: -26px; font: 400 9rem/1 var(--display); opacity: .16; pointer-events: none;
 }
-.panel[data-k="comics"] .cover.ph { --ph1: var(--flame); --ph2: var(--coral); --ph-ink: #2a0f16; }
+.panel[data-k="comics"] .cover.ph { --ph1: var(--flame-deep); --ph2: var(--wine); --ph-ink: #ffffff; }
 .panel[data-k="movies"] .cover.ph { --ph1: var(--wine); --ph2: #2a0f16; --ph-ink: #fff4ee; }
 .cover.paper { background: #ffffff; aspect-ratio: 4 / 5; }
 .cover.paper img { object-fit: contain; padding: 10px; }
@@ -250,7 +251,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 /* About */
 .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
 .about-photo { position: relative; border-radius: var(--radius-big); overflow: hidden; aspect-ratio: 4 / 5; background: var(--wine); }
-.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.35); transform-origin: 50% 22%; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 30%; }
 .about-photo blockquote {
   position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 16px 18px;
   background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px);
@@ -287,14 +288,12 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 /* Strengths */
 .str-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 .str { border-radius: var(--radius-big); padding: 22px; display: grid; gap: 10px; align-content: start; color: #2a0f16; min-width: 0; }
-.str .rank { display: flex; align-items: baseline; gap: 10px; }
-.str .rank b { font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1; }
-.str .rank span { font-size: var(--step--1); font-weight: 600; opacity: .8; }
+.str-sun { width: 40px; height: 40px; }
 .str h3 { font-size: var(--step-2); }
 .str p { font-size: var(--step-0); line-height: 1.5; }
 .str:nth-child(1) { grid-column: span 3; background: var(--sun); }
 .str:nth-child(2) { grid-column: span 3; background: var(--coral); }
-.str:nth-child(3) { grid-column: span 2; background: var(--flame); }
+.str:nth-child(3) { grid-column: span 2; background: var(--flame-deep); color: #ffffff; }
 .str:nth-child(4) { grid-column: span 2; background: var(--wine); color: var(--on-wine); }
 .str:nth-child(5) { grid-column: span 2; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
 
@@ -347,8 +346,8 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .ach .when { font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); }
 .ach h3 { font-size: var(--step-2); }
 .ach p { color: var(--ink-soft); font-size: var(--step--1); }
-.ach.big { background: var(--flame); box-shadow: none; color: #2a0f16; }
-.ach.big .when, .ach.big p { color: #2a0f16; }
+.ach.big { background: var(--flame-deep); box-shadow: none; color: #ffffff; }
+.ach.big .when, .ach.big p { color: #ffffff; }
 .ach.big .medal { background: #2a0f16; color: var(--sun); }
 
 /* Projects */
@@ -501,7 +500,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   <section id="about">
     <div class="wrap about-grid">
       <figure class="about-photo" style="margin:0">
-        <img src="assets/benjamin.webp" width="848" height="1264" alt="Close-up of Benjamin smiling at his senior high graduation." loading="lazy">
+        <img src="assets/benjamin-about.webp" width="1000" height="1000" alt="Benjamin in profile, wearing glasses, a dark suit and tie, seated in a bright blue room." loading="lazy">
         <blockquote>“I try to be someone people can approach when they need someone to listen.”</blockquote>
       </figure>
       <div class="about-copy">
@@ -617,7 +616,10 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <video src="assets/clips/clip-2.mp4" poster="assets/clips/clip-2-poster.webp" muted loop playsinline preload="none" tabindex="0" aria-label="Counter-Strike 2 clip: an AWP round on Ancient that ends with me as MVP. Select to pause or play."></video>
             <figcaption>Counter-Strike 2: AWP round, MVP</figcaption>
           </figure>
-          <figure class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><b>Clip 3</b><span>Coming soon</span></figure>
+          <figure class="moment clip">
+            <video src="assets/clips/clip-3.mp4" poster="assets/clips/clip-3-poster.webp" muted loop playsinline preload="none" tabindex="0" aria-label="Destiny 2 Crucible clip: a triple kill. Select to pause or play."></video>
+            <figcaption>Destiny 2: Crucible triple kill</figcaption>
+          </figure>
         </div>
       </div>
       <div class="panel" role="tabpanel" id="top-comics" data-k="comics" aria-labelledby="tab-comics">
@@ -724,27 +726,27 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </div>
       <div class="str-grid">
         <article class="str">
-          <div class="rank"><b>1</b><span>Humanity</span></div>
+          <svg class="str-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <h3>Kindness</h3>
           <p>Doing favors and good deeds for others; helping them; taking care of them.</p>
         </article>
         <article class="str">
-          <div class="rank"><b>2</b><span>Humanity</span></div>
+          <svg class="str-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <h3>Love</h3>
           <p>Valuing close relations with others, in particular those in which sharing and caring are reciprocated; being close to people.</p>
         </article>
         <article class="str">
-          <div class="rank"><b>3</b><span>Transcendence</span></div>
+          <svg class="str-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <h3>Appreciation of Beauty &amp; Excellence</h3>
           <p>Noticing and appreciating beauty, excellence and skilled performance in every part of life, from nature to art to mathematics to science.</p>
         </article>
         <article class="str">
-          <div class="rank"><b>4</b><span>Justice</span></div>
+          <svg class="str-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <h3>Teamwork</h3>
           <p>Working well as a member of a group or team; being loyal to the group; doing one's share.</p>
         </article>
         <article class="str">
-          <div class="rank"><b>5</b><span>Justice</span></div>
+          <svg class="str-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <h3>Fairness</h3>
           <p>Treating all people the same according to notions of fairness and justice; giving everyone a fair chance.</p>
         </article>
@@ -829,7 +831,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
           <span class="when">Grade 12</span>
           <h3>Best in Research</h3>
-          <p>Claret School of Quezon City, Batch 2026</p>
+          <p>Practical Research 2, Claret School of Quezon City</p>
         </article>
       </div>
     </div>
@@ -909,7 +911,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           <span>Instagram</span>
           <b>@odyzzeuz233</b>
         </a>
-        <a class="link-card" href="https://www.facebook.com/search/top?q=Benjamin%20Matthew%20Guiam" target="_blank" rel="noopener">
+        <a class="link-card" href="https://www.facebook.com/benjaminmatthew.guiam" target="_blank" rel="noopener">
           <div class="ic">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
           </div>
