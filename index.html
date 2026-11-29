@@ -171,6 +171,65 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .step:nth-child(3) { background: var(--flame); min-height: 230px; }
 .step:nth-child(4) { background: var(--wine); color: var(--on-wine); min-height: 270px; }
 .stairs-caption { margin-top: 14px; color: var(--ink-soft); font-size: var(--step--1); }
+a.step { text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22, 38, .22); }
+.step-label { display: grid; gap: 6px; }
+.step .go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--step--1); font-weight: 600; opacity: .85; }
+.step .go svg { width: 16px; height: 16px; }
+
+/* Top 5 favorites */
+.favs { background: color-mix(in srgb, var(--sky-mid) 30%, var(--paper)); scroll-margin-top: 84px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.tab {
+  min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 600 var(--step-0) var(--body); background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line);
+}
+.tab[data-k="drawing"] { --tc: var(--sun); --tc-ink: #2a0f16; }
+.tab[data-k="games"] { --tc: var(--coral); --tc-ink: #2a0f16; }
+.tab[data-k="comics"] { --tc: var(--flame); --tc-ink: #2a0f16; }
+.tab[data-k="movies"] { --tc: var(--wine); --tc-ink: var(--on-wine); }
+.tab[aria-selected="true"] { background: var(--tc); color: var(--tc-ink); box-shadow: none; }
+.js .panel:not(.active) { display: none; }
+.panel + .panel { margin-top: 64px; }
+.js .panel + .panel { margin-top: 0; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; margin-bottom: 22px; }
+.panel-head h3 { font-size: var(--step-2); }
+.panel-head p { color: var(--ink-soft); }
+.picks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.pick { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.cover {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; margin: 0;
+  background: var(--wine); box-shadow: 0 10px 24px rgba(91, 22, 38, .18);
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.pick:first-child .cover { outline: 4px solid var(--sun); outline-offset: 3px; }
+.rank {
+  position: absolute; left: 10px; top: 10px; z-index: 1; min-width: 38px; height: 38px; padding: 0 10px; border-radius: 999px;
+  display: grid; place-items: center; font: 400 1.1rem var(--display); background: var(--sun); color: #2a0f16;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.pick h4 { margin: 0; font-size: var(--step-0); font-weight: 600; line-height: 1.3; }
+.pick p { color: var(--ink-soft); font-size: var(--step--1); }
+.cover.ph { display: grid; align-content: end; padding: 16px; background: linear-gradient(160deg, var(--ph1), var(--ph2)); color: var(--ph-ink); }
+.cover.ph b { position: relative; font-family: var(--display); font-weight: 400; font-size: clamp(1.15rem, .9rem + .8vw, 1.5rem); line-height: 1.15; }
+.cover.ph::after {
+  content: attr(data-n); position: absolute; right: -4px; top: -26px; font: 400 9rem/1 var(--display); opacity: .16; pointer-events: none;
+}
+.panel[data-k="comics"] .cover.ph { --ph1: var(--flame); --ph2: var(--coral); --ph-ink: #2a0f16; }
+.panel[data-k="movies"] .cover.ph { --ph1: var(--wine); --ph2: #2a0f16; --ph-ink: #fff4ee; }
+.cover.paper { background: #ffffff; aspect-ratio: 4 / 5; }
+.cover.paper img { object-fit: contain; padding: 10px; }
+.cover.paper a { display: block; height: 100%; }
+.moments-head { margin: 40px 0 16px; font-size: var(--step-1); font-family: var(--display); font-weight: 400; }
+.moments { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.moment {
+  margin: 0; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; align-content: center;
+  gap: 8px; padding: 16px; text-align: center; color: #fff4ee; border: 2px dashed rgba(255, 244, 238, .3);
+  background: radial-gradient(circle at 30% 20%, rgba(242, 216, 48, .25), transparent 55%), #5b1626;
+}
+.moment svg { width: 40px; height: 40px; color: var(--sun); }
+.moment span { font-size: var(--step--1); color: #f3c9be; }
+.moment video { width: 100%; height: 100%; object-fit: cover; }
 
 /* About */
 .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
@@ -340,6 +399,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .ach-grid, .links { grid-template-columns: 1fr 1fr; }
   .val { grid-template-columns: 1fr; gap: 8px; }
   .about-photo { max-width: 440px; }
+  .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .stairs-row { grid-template-columns: 1fr 1fr; }
@@ -347,6 +407,10 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .timeline, .str-grid, .ach-grid, .links { grid-template-columns: 1fr; }
   .str:nth-child(5) { grid-column: span 1; }
   .vm { min-height: 0; }
+  .picks { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pick:first-child { grid-column: span 2; }
+  .pick:first-child .cover { aspect-ratio: 4 / 3; }
+  .moments { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -414,29 +478,29 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
     </div>
   </div>
 
-  <div class="stairs" aria-label="What I do for fun">
+  <nav class="stairs" aria-label="My hobbies">
     <div class="wrap">
       <div class="stairs-row">
-        <div class="step">
+        <a class="step" href="#top-drawing" data-k="drawing">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-          <b>Drawing</b>
-        </div>
-        <div class="step">
+          <span class="step-label"><b>Drawing</b><span class="go">See my top 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
+        </a>
+        <a class="step" href="#top-games" data-k="games">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
-          <b>Playing video games</b>
-        </div>
-        <div class="step">
+          <span class="step-label"><b>Playing video games</b><span class="go">See my top 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
+        </a>
+        <a class="step" href="#top-comics" data-k="comics">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          <b>Reading comics</b>
-        </div>
-        <div class="step">
+          <span class="step-label"><b>Reading comics</b><span class="go">See my top 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
+        </a>
+        <a class="step" href="#top-movies" data-k="movies">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
-          <b>Watching movies</b>
-        </div>
+          <span class="step-label"><b>Watching movies</b><span class="go">See my top 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
+        </a>
       </div>
-      <p class="stairs-caption">What I'm into outside of class.</p>
+      <p class="stairs-caption">What I'm into outside of class. Pick one to see my top 5.</p>
     </div>
-  </div>
+  </nav>
 
   <section id="about">
     <div class="wrap about-grid">
@@ -453,6 +517,141 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <ul class="chips" aria-label="Interests">
           <li>Game design</li><li>Drawing</li><li>Video games</li><li>Comics</li><li>Movies</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="favs" id="favorites">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>My top 5s</h2>
+        <p>My favorites from each of my hobbies.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Hobbies">
+        <button class="tab" type="button" role="tab" id="tab-drawing" data-k="drawing" aria-controls="top-drawing" aria-selected="false">Drawing</button>
+        <button class="tab" type="button" role="tab" id="tab-games" data-k="games" aria-controls="top-games" aria-selected="false">Video games</button>
+        <button class="tab" type="button" role="tab" id="tab-comics" data-k="comics" aria-controls="top-comics" aria-selected="false">Comics</button>
+        <button class="tab" type="button" role="tab" id="tab-movies" data-k="movies" aria-controls="top-movies" aria-selected="false">Movies</button>
+      </div>
+      <div class="panel" role="tabpanel" id="top-drawing" data-k="drawing" aria-labelledby="tab-drawing">
+        <div class="panel-head"><h3>My top 5 drawings</h3><p>My own work, from my favorite down. Select a drawing to see it full size.</p></div>
+        <ol class="picks">
+          <li class="pick">
+            <figure class="cover paper"><span class="rank">#1</span><a href="assets/drawings/drawing-1.webp" target="_blank" rel="noopener" aria-label="Open Ahsoka Tano full size"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy"></a></figure>
+            <h4>Ahsoka Tano</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><span class="rank">#2</span><a href="assets/drawings/drawing-2.webp" target="_blank" rel="noopener" aria-label="Open Knight with a greatsword full size"><img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy"></a></figure>
+            <h4>Knight with a greatsword</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><span class="rank">#3</span><a href="assets/drawings/drawing-3.webp" target="_blank" rel="noopener" aria-label="Open Spider-Man sketches full size"><img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy"></a></figure>
+            <h4>Spider-Man sketches</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><span class="rank">#4</span><a href="assets/drawings/drawing-4.webp" target="_blank" rel="noopener" aria-label="Open Crouching masked giant full size"><img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy"></a></figure>
+            <h4>Crouching masked giant</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><span class="rank">#5</span><a href="assets/drawings/drawing-5.webp" target="_blank" rel="noopener" aria-label="Open Knight with a glowing visor full size"><img src="assets/drawings/drawing-5.webp" alt="Colored drawing of an armored knight in bronze plate with a teal visor and glowing red eyes." loading="lazy"></a></figure>
+            <h4>Knight with a glowing visor</h4>
+          </li>
+        </ol>
+      </div>
+      <div class="panel" role="tabpanel" id="top-games" data-k="games" aria-labelledby="tab-games">
+        <div class="panel-head"><h3>My top 5 video games</h3><p>The games I keep coming back to.</p></div>
+        <ol class="picks">
+          <li class="pick">
+            <figure class="cover"><span class="rank">#1</span><img src="assets/games/fallout-4.webp" alt="Fallout 4 cover art" loading="lazy"></figure>
+            <h4>Fallout 4</h4>
+            <p>Bethesda Game Studios, 2015</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#2</span><img src="assets/games/destiny-2.webp" alt="Destiny 2 cover art" loading="lazy"></figure>
+            <h4>Destiny 2</h4>
+            <p>Bungie, 2017</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#3</span><img src="assets/games/dying-light.webp" alt="Dying Light cover art" loading="lazy"></figure>
+            <h4>Dying Light</h4>
+            <p>Techland, 2015</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#4</span><img src="assets/games/ac-odyssey.webp" alt="Assassin&#x27;s Creed Odyssey cover art" loading="lazy"></figure>
+            <h4>Assassin&#x27;s Creed Odyssey</h4>
+            <p>Ubisoft Quebec, 2018</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#5</span><img src="assets/games/space-marine-2.webp" alt="Warhammer 40,000: Space Marine 2 cover art" loading="lazy"></figure>
+            <h4>Warhammer 40,000: Space Marine 2</h4>
+            <p>Saber Interactive, 2024</p>
+          </li>
+        </ol>
+        <h4 class="moments-head">My best in-game moments</h4>
+        <div class="moments">
+          <figure class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><b>Clip 1</b><span>Coming soon</span></figure>
+          <figure class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><b>Clip 2</b><span>Coming soon</span></figure>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="top-comics" data-k="comics" aria-labelledby="tab-comics">
+        <div class="panel-head"><h3>My top 5 comics</h3><p>The stories I'd recommend to anyone who asks.</p></div>
+        <ol class="picks">
+          <li class="pick">
+            <div class="cover ph" data-n="1" aria-hidden="true"><span class="rank">#1</span><b>Absolute Batman #9</b></div>
+            <h4>Absolute Batman #9</h4>
+            <p>DC, 2025</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="2" aria-hidden="true"><span class="rank">#2</span><b>Flashpoint</b></div>
+            <h4>Flashpoint</h4>
+            <p>DC, 2011</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="3" aria-hidden="true"><span class="rank">#3</span><b>DCeased</b></div>
+            <h4>DCeased</h4>
+            <p>DC, 2019</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="4" aria-hidden="true"><span class="rank">#4</span><b>Dark Knight of Steel</b></div>
+            <h4>Dark Knight of Steel</h4>
+            <p>DC, 2021</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="5" aria-hidden="true"><span class="rank">#5</span><b>Crossed</b></div>
+            <h4>Crossed</h4>
+            <p>Avatar Press, 2008</p>
+          </li>
+        </ol>
+      </div>
+      <div class="panel" role="tabpanel" id="top-movies" data-k="movies" aria-labelledby="tab-movies">
+        <div class="panel-head"><h3>My top 5 movies</h3><p>The movies I can rewatch any time.</p></div>
+        <ol class="picks">
+          <li class="pick">
+            <div class="cover ph" data-n="1" aria-hidden="true"><span class="rank">#1</span><b>Star Wars: Revenge of the Sith</b></div>
+            <h4>Star Wars: Revenge of the Sith</h4>
+            <p>2005</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="2" aria-hidden="true"><span class="rank">#2</span><b>Rush Hour 3</b></div>
+            <h4>Rush Hour 3</h4>
+            <p>2007</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="3" aria-hidden="true"><span class="rank">#3</span><b>Ratatouille</b></div>
+            <h4>Ratatouille</h4>
+            <p>2007</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="4" aria-hidden="true"><span class="rank">#4</span><b>Iron Man 3</b></div>
+            <h4>Iron Man 3</h4>
+            <p>2013</p>
+          </li>
+          <li class="pick">
+            <div class="cover ph" data-n="5" aria-hidden="true"><span class="rank">#5</span><b>Transformers: Revenge of the Fallen</b></div>
+            <h4>Transformers: Revenge of the Fallen</h4>
+            <p>2009</p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -682,6 +881,35 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 </main>
 
 <script>
+(function () {
+  var root = document.documentElement;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var section = document.getElementById('favorites');
+  if (!tabs.length || !section) return;
+  root.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(k) {
+    tabs.forEach(function (t) { var on = t.getAttribute('data-k') === k; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+    panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-k') === k); });
+    try { history.replaceState(null, '', '#top-' + k); } catch (e) {}
+  }
+  function open(k) { show(k); section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  document.querySelectorAll('a.step[data-k]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(a.getAttribute('data-k')); });
+  });
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-k')); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.getAttribute('data-k'));
+    });
+  });
+  var m = /^#top-(drawing|games|comics|movies)$/.exec(location.hash);
+  if (m) { show(m[1]); section.scrollIntoView({ block: 'start' }); } else { show('games'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+})();
 (function () {
   var btn = document.getElementById('copy-phone');
   if (!btn) return;
