@@ -219,7 +219,17 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .panel[data-k="movies"] .cover.ph { --ph1: var(--wine); --ph2: #2a0f16; --ph-ink: #fff4ee; }
 .cover.paper { background: #ffffff; aspect-ratio: 4 / 5; }
 .cover.paper img { object-fit: contain; padding: 10px; }
-.cover.paper a { display: block; height: 100%; }
+.zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 900px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(20, 5, 10, .82); }
+.lightbox figure { margin: 0; display: grid; gap: 12px; justify-items: center; }
+.lightbox img { max-width: 100%; max-height: 80vh; width: auto; height: auto; border-radius: 12px; background: #ffffff; }
+.lightbox figcaption { color: #fff4ee; font-weight: 600; text-align: center; }
+.lb-close {
+  position: absolute; top: -16px; right: -16px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: var(--sun); color: #2a0f16; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+@media (max-width: 560px) { .lb-close { top: -52px; right: 0; } }
 .moments-head { margin: 40px 0 16px; font-size: var(--step-1); font-family: var(--display); font-weight: 400; }
 .moments { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .moment {
@@ -339,7 +349,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .proj { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .card-shot { position: relative; justify-self: center; width: min(88%, 400px); }
 .card-shot img { border-radius: 16px; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(-3deg); transition: transform .3s ease; }
-.card-shot a:hover img { transform: rotate(0deg) scale(1.02); }
+.card-shot .zoom:hover img { transform: rotate(0deg) scale(1.02); }
 .proj-copy { display: grid; gap: 18px; min-width: 0; }
 .proj-copy .kind { font-weight: 600; color: var(--ink-soft); }
 .proj-copy h3 { font-size: var(--step-3); }
@@ -478,6 +488,25 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
     </div>
   </div>
 
+  <section id="about">
+    <div class="wrap about-grid">
+      <figure class="about-photo" style="margin:0">
+        <img src="assets/benjamin.webp" width="848" height="1264" alt="Close-up of Benjamin smiling at his senior high graduation." loading="lazy">
+        <blockquote>“I try to be someone people can approach when they need someone to listen.”</blockquote>
+      </figure>
+      <div class="about-copy">
+        <h2>Hi, I'm Benjamin.</h2>
+        <svg class="squiggle" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-8 28 0"/></svg>
+        <p>I'm someone who puts being helpful and kind first, and I value real connection with people.</p>
+        <p>I'm a first-year student taking a BS in Entertainment &amp; Multimedia Computing at CIIT, majoring in Gamification and Design.</p>
+        <p>When I'm not studying, you'll find me drawing, playing video games, reading comics or watching movies.</p>
+        <ul class="chips" aria-label="Interests">
+          <li>Game design</li><li>Drawing</li><li>Video games</li><li>Comics</li><li>Movies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <nav class="stairs" aria-label="My hobbies">
     <div class="wrap">
       <div class="stairs-row">
@@ -502,25 +531,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
     </div>
   </nav>
 
-  <section id="about">
-    <div class="wrap about-grid">
-      <figure class="about-photo" style="margin:0">
-        <img src="assets/benjamin.webp" width="848" height="1264" alt="Close-up of Benjamin smiling at his senior high graduation." loading="lazy">
-        <blockquote>“I try to be someone people can approach when they need someone to listen.”</blockquote>
-      </figure>
-      <div class="about-copy">
-        <h2>Hi, I'm Benjamin.</h2>
-        <svg class="squiggle" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-8 28 0"/></svg>
-        <p>I'm someone who puts being helpful and kind first, and I value real connection with people.</p>
-        <p>I'm a first-year student taking a BS in Entertainment &amp; Multimedia Computing at CIIT, majoring in Gamification and Design.</p>
-        <p>When I'm not studying, you'll find me drawing, playing video games, reading comics or watching movies.</p>
-        <ul class="chips" aria-label="Interests">
-          <li>Game design</li><li>Drawing</li><li>Video games</li><li>Comics</li><li>Movies</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="favs" id="favorites">
     <div class="wrap">
       <div class="section-head">
@@ -537,24 +547,24 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <div class="panel-head"><h3>My top 5 drawings</h3><p>My own work, from my favorite down. Select a drawing to see it full size.</p></div>
         <ol class="picks">
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#1</span><a href="assets/drawings/drawing-1.webp" target="_blank" rel="noopener" aria-label="Open Ahsoka Tano full size"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy"></a></figure>
+            <figure class="cover paper"><span class="rank">#1</span><button class="zoom" type="button" data-full="assets/drawings/drawing-1.webp" data-caption="Ahsoka Tano" aria-label="View Ahsoka Tano full size"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy"></button></figure>
             <h4>Ahsoka Tano</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#2</span><a href="assets/drawings/drawing-2.webp" target="_blank" rel="noopener" aria-label="Open Knight with a greatsword full size"><img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy"></a></figure>
+            <figure class="cover paper"><span class="rank">#2</span><button class="zoom" type="button" data-full="assets/drawings/drawing-2.webp" data-caption="Knight with a greatsword" aria-label="View Knight with a greatsword full size"><img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy"></button></figure>
             <h4>Knight with a greatsword</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#3</span><a href="assets/drawings/drawing-3.webp" target="_blank" rel="noopener" aria-label="Open Spider-Man sketches full size"><img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy"></a></figure>
+            <figure class="cover paper"><span class="rank">#3</span><button class="zoom" type="button" data-full="assets/drawings/drawing-3.webp" data-caption="Spider-Man sketches" aria-label="View Spider-Man sketches full size"><img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy"></button></figure>
             <h4>Spider-Man sketches</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#4</span><a href="assets/drawings/drawing-4.webp" target="_blank" rel="noopener" aria-label="Open Crouching masked giant full size"><img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy"></a></figure>
+            <figure class="cover paper"><span class="rank">#4</span><button class="zoom" type="button" data-full="assets/drawings/drawing-4.webp" data-caption="Crouching masked giant" aria-label="View Crouching masked giant full size"><img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy"></button></figure>
             <h4>Crouching masked giant</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#5</span><a href="assets/drawings/drawing-5.webp" target="_blank" rel="noopener" aria-label="Open Knight with a glowing visor full size"><img src="assets/drawings/drawing-5.webp" alt="Colored drawing of an armored knight in bronze plate with a teal visor and glowing red eyes." loading="lazy"></a></figure>
-            <h4>Knight with a glowing visor</h4>
+            <figure class="cover paper"><span class="rank">#5</span><button class="zoom" type="button" data-full="assets/drawings/drawing-5.webp" data-caption="Warden drawing from For Honor" aria-label="View Warden drawing from For Honor full size"><img src="assets/drawings/drawing-5.webp" alt="Colored drawing of the Warden from For Honor in bronze plate armor, with a teal visor and glowing red eyes." loading="lazy"></button></figure>
+            <h4>Warden drawing from For Honor</h4>
           </li>
         </ol>
       </div>
@@ -597,29 +607,29 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <div class="panel-head"><h3>My top 5 comics</h3><p>The stories I'd recommend to anyone who asks.</p></div>
         <ol class="picks">
           <li class="pick">
-            <div class="cover ph" data-n="1" aria-hidden="true"><span class="rank">#1</span><b>Absolute Batman #9</b></div>
+            <figure class="cover"><span class="rank">#1</span><img src="assets/comics/absolute-batman.webp" alt="Absolute Batman #9 cover" loading="lazy"></figure>
             <h4>Absolute Batman #9</h4>
             <p>DC, 2025</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="2" aria-hidden="true"><span class="rank">#2</span><b>Flashpoint</b></div>
+            <figure class="cover"><span class="rank">#2</span><img src="assets/comics/flashpoint.webp" alt="Flashpoint cover" loading="lazy"></figure>
             <h4>Flashpoint</h4>
             <p>DC, 2011</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="3" aria-hidden="true"><span class="rank">#3</span><b>DCeased</b></div>
+            <figure class="cover"><span class="rank">#3</span><img src="assets/comics/dceased.webp" alt="DCeased cover" loading="lazy"></figure>
             <h4>DCeased</h4>
             <p>DC, 2019</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="4" aria-hidden="true"><span class="rank">#4</span><b>Dark Knight of Steel</b></div>
-            <h4>Dark Knight of Steel</h4>
+            <figure class="cover"><span class="rank">#4</span><img src="assets/comics/dark-knights-of-steel.webp" alt="Dark Knights of Steel cover" loading="lazy"></figure>
+            <h4>Dark Knights of Steel</h4>
             <p>DC, 2021</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="5" aria-hidden="true"><span class="rank">#5</span><b>Crossed</b></div>
-            <h4>Crossed</h4>
-            <p>Avatar Press, 2008</p>
+            <figure class="cover"><span class="rank">#5</span><img src="assets/comics/injustice-year-two.webp" alt="Injustice: Gods Among Us – Year Two cover" loading="lazy"></figure>
+            <h4>Injustice: Gods Among Us – Year Two</h4>
+            <p>DC, 2014</p>
           </li>
         </ol>
       </div>
@@ -632,7 +642,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <p>2005</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="2" aria-hidden="true"><span class="rank">#2</span><b>Rush Hour 3</b></div>
+            <figure class="cover"><span class="rank">#2</span><img src="assets/movies/rush-hour-3.webp" alt="Rush Hour 3 cover" loading="lazy"></figure>
             <h4>Rush Hour 3</h4>
             <p>2007</p>
           </li>
@@ -642,12 +652,12 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <p>2007</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="4" aria-hidden="true"><span class="rank">#4</span><b>Iron Man 3</b></div>
-            <h4>Iron Man 3</h4>
-            <p>2013</p>
+            <div class="cover ph" data-n="4" aria-hidden="true"><span class="rank">#4</span><b>Princess Mononoke</b></div>
+            <h4>Princess Mononoke</h4>
+            <p>1997</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="5" aria-hidden="true"><span class="rank">#5</span><b>Transformers: Revenge of the Fallen</b></div>
+            <figure class="cover"><span class="rank">#5</span><img src="assets/movies/transformers-rotf.webp" alt="Transformers: Revenge of the Fallen cover" loading="lazy"></figure>
             <h4>Transformers: Revenge of the Fallen</h4>
             <p>2009</p>
           </li>
@@ -664,18 +674,18 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </div>
       <ol class="timeline">
         <li class="stop">
-          <span class="when">Grades 1 to 3</span>
+          <span class="when">Grades 1 to 3 · 2014 to 2017</span>
           <h3>Claret School of Quezon City</h3>
           <p>Elementary</p>
         </li>
         <li class="stop">
-          <span class="when">Grades 4 to 10</span>
+          <span class="when">Grades 4 to 10 · 2017 to 2024</span>
           <h3>Torch of Life Academy</h3>
           <p>Elementary and junior high school</p>
           <span class="badge">Honor student, Grade 10</span>
         </li>
         <li class="stop">
-          <span class="when">Grades 11 and 12 · Batch 2026</span>
+          <span class="when">Grades 11 and 12 · 2024 to 2026</span>
           <h3>Claret School of Quezon City</h3>
           <p>Senior high school</p>
           <span class="badge">3 research awards</span>
@@ -816,9 +826,9 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </div>
       <div class="proj">
         <div class="card-shot">
-          <a href="assets/odysseus-card-full.webp" target="_blank" rel="noopener" aria-label="Open the full-size Odysseus trading card">
+          <button class="zoom" type="button" data-full="assets/odysseus-card-full.webp" data-caption="Odysseus trading card" aria-label="View the full-size Odysseus trading card">
             <img src="assets/odysseus-card.webp" width="820" height="1061" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with a sun, a bear and a knight. It lists core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy">
-          </a>
+          </button>
         </div>
         <div class="proj-copy">
           <p class="kind">Trading card design · Made in Canva</p>
@@ -834,7 +844,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <li><b>Unbreakable Resolve:</b> faces challenges with determination and a willingness to learn.</li>
             <li><b>Adaptable Mind:</b> takes on new responsibilities and adjusts to unfamiliar situations.</li>
           </ul>
-          <div><a class="btn btn-ghost" href="assets/odysseus-card-full.webp" target="_blank" rel="noopener">View the full card</a></div>
+          <div><button class="btn btn-ghost" type="button" data-full="assets/odysseus-card-full.webp" data-caption="Odysseus trading card">View the full card</button></div>
         </div>
       </div>
       <div class="soon">
@@ -880,7 +890,29 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   </section>
 </main>
 
+<dialog class="lightbox" id="lightbox" aria-label="Full-size image">
+  <form method="dialog"><button class="lb-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></form>
+  <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+</dialog>
+
 <script>
+(function () {
+  var dlg = document.getElementById('lightbox');
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  document.querySelectorAll('[data-full]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var label = b.getAttribute('data-caption') || '';
+      img.src = b.getAttribute('data-full');
+      var inner = b.querySelector('img');
+      img.alt = inner ? inner.alt : label;
+      cap.textContent = label;
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
 (function () {
   var root = document.documentElement;
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
