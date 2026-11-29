@@ -231,15 +231,21 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 }
 @media (max-width: 560px) { .lb-close { top: -52px; right: 0; } }
 .moments-head { margin: 40px 0 16px; font-size: var(--step-1); font-family: var(--display); font-weight: 400; }
-.moments { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .moment {
-  margin: 0; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; align-content: center;
+  margin: 0; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; align-content: center;
   gap: 8px; padding: 16px; text-align: center; color: #fff4ee; border: 2px dashed rgba(255, 244, 238, .3);
   background: radial-gradient(circle at 30% 20%, rgba(242, 216, 48, .25), transparent 55%), #5b1626;
 }
 .moment svg { width: 40px; height: 40px; color: var(--sun); }
 .moment span { font-size: var(--step--1); color: #f3c9be; }
-.moment video { width: 100%; height: 100%; object-fit: cover; }
+.moment.clip { position: relative; display: block; padding: 0; border: 0; background: #2a0f16; box-shadow: 0 10px 24px rgba(91, 22, 38, .2); }
+.moment video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.moment.clip figcaption {
+  position: absolute; left: 10px; bottom: 10px; right: 10px; justify-self: start; width: fit-content; max-width: calc(100% - 20px);
+  background: rgba(42, 15, 22, .82); color: #fff4ee; padding: 4px 12px; border-radius: 999px; font-size: var(--step--1); font-weight: 600;
+}
+@media (max-width: 760px) { .moments { grid-template-columns: 1fr; } }
 
 /* About */
 .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
@@ -350,6 +356,10 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .card-shot { position: relative; justify-self: center; width: min(88%, 400px); }
 .card-shot img { border-radius: 16px; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(-3deg); transition: transform .3s ease; }
 .card-shot .zoom:hover img { transform: rotate(0deg) scale(1.02); }
+.proj-alt { grid-template-columns: 1fr 1.1fr; margin-top: clamp(56px, 8vw, 104px); }
+.site-shot { min-width: 0; }
+.site-shot img { border-radius: 14px; box-shadow: 0 30px 60px rgba(91, 22, 38, .3); transform: rotate(2deg); transition: transform .3s ease; }
+.site-shot .zoom:hover img { transform: rotate(0deg) scale(1.02); }
 .proj-copy { display: grid; gap: 18px; min-width: 0; }
 .proj-copy .kind { font-weight: 600; color: var(--ink-soft); }
 .proj-copy h3 { font-size: var(--step-3); }
@@ -409,6 +419,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .ach-grid, .links { grid-template-columns: 1fr 1fr; }
   .val { grid-template-columns: 1fr; gap: 8px; }
   .about-photo { max-width: 440px; }
+  .proj-alt .site-shot { order: -1; }
   .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
@@ -420,7 +431,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .picks { grid-template-columns: 1fr 1fr; gap: 14px; }
   .pick:first-child { grid-column: span 2; }
   .pick:first-child .cover { aspect-ratio: 4 / 3; }
-  .moments { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -599,8 +609,15 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         </ol>
         <h4 class="moments-head">My best in-game moments</h4>
         <div class="moments">
-          <figure class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><b>Clip 1</b><span>Coming soon</span></figure>
-          <figure class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><b>Clip 2</b><span>Coming soon</span></figure>
+          <figure class="moment clip">
+            <video src="assets/clips/clip-1.mp4" poster="assets/clips/clip-1-poster.webp" muted loop playsinline preload="none" tabindex="0" aria-label="Counter-Strike 2 clip: winning a round on Ancient. Select to pause or play."></video>
+            <figcaption>Counter-Strike 2: round win on Ancient</figcaption>
+          </figure>
+          <figure class="moment clip">
+            <video src="assets/clips/clip-2.mp4" poster="assets/clips/clip-2-poster.webp" muted loop playsinline preload="none" tabindex="0" aria-label="Counter-Strike 2 clip: an AWP round on Ancient that ends with me as MVP. Select to pause or play."></video>
+            <figcaption>Counter-Strike 2: AWP round, MVP</figcaption>
+          </figure>
+          <figure class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><b>Clip 3</b><span>Coming soon</span></figure>
         </div>
       </div>
       <div class="panel" role="tabpanel" id="top-comics" data-k="comics" aria-labelledby="tab-comics">
@@ -637,7 +654,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <div class="panel-head"><h3>My top 5 movies</h3><p>The movies I can rewatch any time.</p></div>
         <ol class="picks">
           <li class="pick">
-            <div class="cover ph" data-n="1" aria-hidden="true"><span class="rank">#1</span><b>Star Wars: Revenge of the Sith</b></div>
+            <figure class="cover"><span class="rank">#1</span><img src="assets/movies/revenge-of-the-sith.webp" alt="Star Wars: Revenge of the Sith poster" loading="lazy"></figure>
             <h4>Star Wars: Revenge of the Sith</h4>
             <p>2005</p>
           </li>
@@ -647,12 +664,12 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <p>2007</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="3" aria-hidden="true"><span class="rank">#3</span><b>Ratatouille</b></div>
+            <figure class="cover"><span class="rank">#3</span><img src="assets/movies/ratatouille.webp" alt="Ratatouille poster" loading="lazy"></figure>
             <h4>Ratatouille</h4>
             <p>2007</p>
           </li>
           <li class="pick">
-            <div class="cover ph" data-n="4" aria-hidden="true"><span class="rank">#4</span><b>Princess Mononoke</b></div>
+            <figure class="cover"><span class="rank">#4</span><img src="assets/movies/princess-mononoke.webp" alt="Princess Mononoke poster" loading="lazy"></figure>
             <h4>Princess Mononoke</h4>
             <p>1997</p>
           </li>
@@ -847,6 +864,24 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           <div><button class="btn btn-ghost" type="button" data-full="assets/odysseus-card-full.webp" data-caption="Odysseus trading card">View the full card</button></div>
         </div>
       </div>
+      <div class="proj proj-alt">
+        <div class="proj-copy">
+          <p class="kind">Brand website design</p>
+          <h3>Salamanders Fragrance</h3>
+          <p>A website for a fragrance brand built on one idea: when financial literacy meets fragrance, confidence smells like success.</p>
+          <ul class="abilities" aria-label="Project details">
+            <li><b>The brand:</b> success has a scent. Just as every scent tells a story, every financial decision shapes your future.</li>
+            <li><b>The product:</b> Melta eau de parfum, made to spark ambition, aura and growth.</li>
+            <li><b>The site:</b> Home, About and Blog pages, with ordering details in a fiery footer.</li>
+          </ul>
+          <div><button class="btn btn-ghost" type="button" data-full="assets/projects/salamanders-fragrance.webp" data-caption="Salamanders Fragrance About page">View the About page</button></div>
+        </div>
+        <div class="site-shot">
+          <button class="zoom" type="button" data-full="assets/projects/salamanders-fragrance.webp" data-caption="Salamanders Fragrance About page" aria-label="View the Salamanders Fragrance About page full size">
+            <img src="assets/projects/salamanders-fragrance.webp" width="1215" height="684" alt="Salamanders Fragrance About page: a large About Us heading and brand story beside a glass perfume bottle with mint and rosemary, above a flame-filled ordering footer." loading="lazy">
+          </button>
+        </div>
+      </div>
       <div class="soon">
         <b>More projects on the way</b>
         <p>I'm adding new work from my Gamification and Design classes as I finish it. Check back soon.</p>
@@ -912,6 +947,26 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
     });
   });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+(function () {
+  var vids = Array.prototype.slice.call(document.querySelectorAll('.moment video'));
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    v.userPaused = reduce;
+    function toggle() { if (v.paused) { v.userPaused = false; v.play().catch(function () {}); } else { v.userPaused = true; v.pause(); } }
+    v.addEventListener('click', toggle);
+    v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+  });
+  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.controls = true; }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var v = en.target;
+      if (en.isIntersecting && !v.userPaused) { v.play().catch(function () { v.controls = true; }); }
+      else if (!en.isIntersecting) { v.pause(); }
+    });
+  }, { threshold: .4 });
+  vids.forEach(function (v) { io.observe(v); });
 })();
 (function () {
   var root = document.documentElement;
