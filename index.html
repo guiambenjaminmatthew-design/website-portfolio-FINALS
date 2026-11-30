@@ -209,8 +209,8 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
   min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 0; cursor: pointer;
   font: 600 var(--step-0) var(--body); background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line);
 }
-.tab[data-k="drawing"] { --tc: var(--sun); --tc-ink: #2a0f16; }
-.tab[data-k="games"] { --tc: var(--coral); --tc-ink: #2a0f16; }
+.tab[data-k="games"] { --tc: var(--sun); --tc-ink: #2a0f16; }
+.tab[data-k="drawing"] { --tc: var(--coral); --tc-ink: #2a0f16; }
 .tab[data-k="comics"] { --tc: var(--flame-deep); --tc-ink: #ffffff; }
 .tab[data-k="movies"] { --tc: var(--wine); --tc-ink: var(--on-wine); }
 .tab { display: inline-flex; align-items: center; text-decoration: none; }
@@ -599,13 +599,13 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   <nav class="stairs" aria-label="My hobbies">
     <div class="wrap">
       <div class="stairs-row">
-        <a class="step" href="#top-drawing" data-k="drawing">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-          <span class="step-label"><b>Drawing</b><span class="go">See my top 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
-        </a>
         <a class="step" href="#top-games" data-k="games">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
           <span class="step-label"><b>Playing video games</b><span class="go">See my top 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
+        </a>
+        <a class="step" href="#top-drawing" data-k="drawing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+          <span class="step-label"><b>Drawing</b><span class="go">See my top 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
         </a>
         <a class="step" href="#top-comics" data-k="comics">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -627,11 +627,53 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <p>My favorites from each of my hobbies.</p>
       </div>
       <nav class="tabs" aria-label="Hobbies">
-        <a class="tab" href="#top-drawing" data-k="drawing">Drawing</a>
         <a class="tab" href="#top-games" data-k="games">Video games</a>
+        <a class="tab" href="#top-drawing" data-k="drawing">Drawing</a>
         <a class="tab" href="#top-comics" data-k="comics">Comics</a>
         <a class="tab" href="#top-movies" data-k="movies">Movies</a>
       </nav>
+      <div class="panel" id="top-games" data-k="games">
+        <div class="panel-head"><h3>My top 5 video games</h3><p>The games I keep coming back to.</p></div>
+        <ol class="picks">
+          <li class="pick">
+            <figure class="cover"><span class="rank">#1</span><img src="assets/games/fallout-4.webp" alt="Fallout 4 cover art" loading="lazy"></figure>
+            <h4>Fallout 4</h4>
+            <p>Bethesda Game Studios, 2015</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#2</span><img src="assets/games/destiny-2.webp" alt="Destiny 2 cover art" loading="lazy"></figure>
+            <h4>Destiny 2</h4>
+            <p>Bungie, 2017</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#3</span><img src="assets/games/dying-light.webp" alt="Dying Light cover art" loading="lazy"></figure>
+            <h4>Dying Light</h4>
+            <p>Techland, 2015</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#4</span><img src="assets/games/ac-odyssey.webp" alt="Assassin&#x27;s Creed Odyssey cover art" loading="lazy"></figure>
+            <h4>Assassin&#x27;s Creed Odyssey</h4>
+            <p>Ubisoft Quebec, 2018</p>
+          </li>
+          <li class="pick">
+            <figure class="cover"><span class="rank">#5</span><img src="assets/games/space-marine-2.webp" alt="Warhammer 40,000: Space Marine 2 cover art" loading="lazy"></figure>
+            <h4>Warhammer 40,000: Space Marine 2</h4>
+            <p>Saber Interactive, 2024</p>
+          </li>
+        </ol>
+        <h4 class="moments-head">My best in-game moments</h4>
+        <div class="moments">
+          <figure class="moment clip">
+            <video src="assets/clips/clip-1.mp4" poster="assets/clips/clip-1-poster.webp" autoplay muted loop playsinline controls aria-label="Counter-Strike 2 clip: winning a round on Ancient."></video>
+          </figure>
+          <figure class="moment clip">
+            <video src="assets/clips/clip-2.mp4" poster="assets/clips/clip-2-poster.webp" autoplay muted loop playsinline controls aria-label="Counter-Strike 2 clip: an AWP round on Ancient that ends with me as MVP."></video>
+          </figure>
+          <figure class="moment clip">
+            <video src="assets/clips/clip-3.mp4" poster="assets/clips/clip-3-poster.webp" autoplay muted loop playsinline controls aria-label="Destiny 2 Crucible clip: a triple kill."></video>
+          </figure>
+        </div>
+      </div>
       <div class="panel" id="top-drawing" data-k="drawing">
         <div class="panel-head"><h3>My top 5 drawings</h3><p>My own work, from my favorite down. Select a drawing to see it full size.</p></div>
         <ol class="picks">
@@ -696,48 +738,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </figure>
   </div>
-      </div>
-      <div class="panel" id="top-games" data-k="games">
-        <div class="panel-head"><h3>My top 5 video games</h3><p>The games I keep coming back to.</p></div>
-        <ol class="picks">
-          <li class="pick">
-            <figure class="cover"><span class="rank">#1</span><img src="assets/games/fallout-4.webp" alt="Fallout 4 cover art" loading="lazy"></figure>
-            <h4>Fallout 4</h4>
-            <p>Bethesda Game Studios, 2015</p>
-          </li>
-          <li class="pick">
-            <figure class="cover"><span class="rank">#2</span><img src="assets/games/destiny-2.webp" alt="Destiny 2 cover art" loading="lazy"></figure>
-            <h4>Destiny 2</h4>
-            <p>Bungie, 2017</p>
-          </li>
-          <li class="pick">
-            <figure class="cover"><span class="rank">#3</span><img src="assets/games/dying-light.webp" alt="Dying Light cover art" loading="lazy"></figure>
-            <h4>Dying Light</h4>
-            <p>Techland, 2015</p>
-          </li>
-          <li class="pick">
-            <figure class="cover"><span class="rank">#4</span><img src="assets/games/ac-odyssey.webp" alt="Assassin&#x27;s Creed Odyssey cover art" loading="lazy"></figure>
-            <h4>Assassin&#x27;s Creed Odyssey</h4>
-            <p>Ubisoft Quebec, 2018</p>
-          </li>
-          <li class="pick">
-            <figure class="cover"><span class="rank">#5</span><img src="assets/games/space-marine-2.webp" alt="Warhammer 40,000: Space Marine 2 cover art" loading="lazy"></figure>
-            <h4>Warhammer 40,000: Space Marine 2</h4>
-            <p>Saber Interactive, 2024</p>
-          </li>
-        </ol>
-        <h4 class="moments-head">My best in-game moments</h4>
-        <div class="moments">
-          <figure class="moment clip">
-            <video src="assets/clips/clip-1.mp4" poster="assets/clips/clip-1-poster.webp" autoplay muted loop playsinline controls aria-label="Counter-Strike 2 clip: winning a round on Ancient."></video>
-          </figure>
-          <figure class="moment clip">
-            <video src="assets/clips/clip-2.mp4" poster="assets/clips/clip-2-poster.webp" autoplay muted loop playsinline controls aria-label="Counter-Strike 2 clip: an AWP round on Ancient that ends with me as MVP."></video>
-          </figure>
-          <figure class="moment clip">
-            <video src="assets/clips/clip-3.mp4" poster="assets/clips/clip-3-poster.webp" autoplay muted loop playsinline controls aria-label="Destiny 2 Crucible clip: a triple kill."></video>
-          </figure>
-        </div>
       </div>
       <div class="panel" id="top-comics" data-k="comics">
         <div class="panel-head"><h3>My top 5 comics</h3><p>The stories I'd recommend to anyone who asks.</p></div>
