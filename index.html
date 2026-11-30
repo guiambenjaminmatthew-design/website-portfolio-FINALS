@@ -109,7 +109,26 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav ul a { display: block; padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: var(--step--1); font-weight: 500; }
 .nav ul a:hover { background: color-mix(in srgb, var(--sun) 45%, transparent); }
 .nav .btn { min-height: 44px; padding: 4px 18px; font-size: var(--step--1); }
-@media (max-width: 960px) { .nav ul { display: none; } }
+.menu-btn { display: none; }
+.nav ul a { white-space: nowrap; }
+@media (max-width: 1080px) { .nav ul a { padding: 8px 9px; } }
+@media (max-width: 960px) {
+  .nav-inner { position: relative; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; margin-left: auto;
+    border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 600 var(--step--1) var(--body); cursor: pointer;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  .menu-btn svg { width: 20px; height: 20px; }
+  .menu-btn .m-close, .menu-btn[aria-expanded="true"] .m-open { display: none; }
+  .menu-btn[aria-expanded="true"] .m-close { display: inline; }
+  .nav ul {
+    display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); flex-direction: column; gap: 2px; padding: 10px;
+    background: var(--paper); border-radius: 24px; box-shadow: 0 16px 40px rgba(91, 22, 38, .22);
+  }
+  .nav ul.open { display: flex; }
+  .nav ul a { padding: 12px 16px; font-size: var(--step-0); }
+}
 @media (max-width: 420px) { .mark span { display: none; } }
 
 /* Hero */
@@ -179,7 +198,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .step .go svg { width: 16px; height: 16px; }
 
 /* Top 5 favorites */
-.favs { background: color-mix(in srgb, var(--sky-mid) 30%, var(--paper)); scroll-margin-top: 84px; }
+.favs { --tint: color-mix(in srgb, var(--sky-mid) 30%, var(--paper)); background: linear-gradient(180deg, var(--paper), var(--tint) 140px, var(--tint) calc(100% - 140px), var(--paper)); scroll-margin-top: 84px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
 .tab {
   min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 0; cursor: pointer;
@@ -230,7 +249,14 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
   position: absolute; top: -16px; right: -16px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
   display: grid; place-items: center; background: var(--sun); color: #2a0f16; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
 }
-@media (max-width: 560px) { .lb-close { top: -52px; right: 0; } }
+.lb-nav {
+  position: absolute; top: calc(50% - 40px); width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: #fff4ee; color: #2a0f16; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.lb-prev { left: -24px; }
+.lb-next { right: -24px; }
+.lb-nav[hidden] { display: none; }
+@media (max-width: 560px) { .lb-close { top: -52px; right: 0; } .lb-prev { left: 4px; } .lb-next { right: 4px; } }
 .moments-head { margin: 40px 0 16px; font-size: var(--step-1); font-family: var(--display); font-weight: 400; }
 .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .moment {
@@ -264,7 +290,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .chips li { padding: 6px 14px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-size: var(--step--1); font-weight: 500; }
 
 /* Education timeline */
-.edu { background: var(--card); }
+.edu { background: linear-gradient(180deg, var(--paper), var(--card) 140px, var(--card) calc(100% - 140px), var(--paper)); }
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; position: relative; }
 .timeline::before {
   content: ""; position: absolute; left: 12px; right: 12px; top: 13px; height: 3px;
@@ -350,12 +376,21 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .ach.big .when, .ach.big p { color: #ffffff; }
 .ach.big .medal { background: #2a0f16; color: var(--sun); }
 
+/* Skills */
+.tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tool { display: grid; gap: 16px; align-content: start; padding: 22px; border-radius: var(--radius-big); background: var(--card); box-shadow: inset 0 0 0 2px var(--line); min-width: 0; }
+.tool img { width: 64px; height: 64px; object-fit: contain; }
+.tool h3 { font-size: var(--step-1); line-height: 1.2; margin-bottom: 6px; }
+.tool p { color: var(--ink-soft); font-size: var(--step--1); }
+@media (max-width: 900px) { .tools { grid-template-columns: 1fr 1fr; } }
+
 /* Projects */
 .proj { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .card-shot { position: relative; justify-self: center; width: min(88%, 400px); }
 .card-shot img { border-radius: 16px; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(-3deg); transition: transform .3s ease; }
 .card-shot .zoom:hover img { transform: rotate(0deg) scale(1.02); }
-.proj-alt { grid-template-columns: 1fr 1.1fr; margin-top: clamp(56px, 8vw, 104px); }
+.proj-alt { grid-template-columns: 1fr 1.1fr; }
+.proj + .proj { margin-top: clamp(64px, 9vw, 120px); }
 .site-shot { min-width: 0; }
 .site-shot img { border-radius: 14px; box-shadow: 0 30px 60px rgba(91, 22, 38, .3); transform: rotate(2deg); transition: transform .3s ease; }
 .site-shot .zoom:hover img { transform: rotate(0deg) scale(1.02); }
@@ -372,6 +407,23 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .abilities { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
 .abilities li { padding-left: 18px; position: relative; }
 .abilities li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--flame); }
+.deck { display: grid; gap: 10px; min-width: 0; }
+.deck img { border-radius: 12px; }
+.deck-cover img { box-shadow: 0 24px 50px rgba(91, 22, 38, .28); }
+.deck-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.deck-thumbs img { border-radius: 6px; box-shadow: 0 0 0 1.5px var(--line); }
+.deck-thumbs .zoom:hover img, .deck-cover:hover img { outline: 3px solid var(--sun); outline-offset: 1px; }
+.phone-wrap { display: grid; place-items: center; }
+.phone {
+  width: min(100%, 220px); aspect-ratio: 9 / 16; border-radius: 34px; padding: 24px; text-decoration: none;
+  display: grid; place-items: center; align-content: center; gap: 14px; text-align: center; color: #fff4ee;
+  background: radial-gradient(circle at 50% 30%, rgba(242, 216, 48, .28), transparent 60%), #2a0f16;
+  border: 10px solid #3d1a22; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(3deg); transition: transform .3s ease;
+}
+.phone:hover { transform: rotate(0deg) scale(1.02); }
+.phone img { width: 72px; height: 72px; }
+.phone b { font-family: var(--display); font-weight: 400; font-size: var(--step-1); }
+.phone span { font-size: var(--step--1); color: #f3c9be; }
 .soon {
   margin-top: clamp(32px, 5vw, 56px); border-radius: var(--radius-big); border: 2px dashed var(--line);
   padding: 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
@@ -380,7 +432,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .soon p { color: var(--ink-soft); max-width: 52ch; }
 
 /* Contact */
-.contact { background: var(--wine); color: var(--on-wine); position: relative; overflow: hidden; padding-bottom: 32px; }
+.contact { background: linear-gradient(180deg, var(--paper), color-mix(in srgb, var(--coral) 45%, var(--paper)) 60px, color-mix(in srgb, var(--wine) 60%, var(--coral)) 130px, var(--wine) 200px); color: var(--on-wine); position: relative; overflow: hidden; padding-top: clamp(150px, 16vw, 200px); padding-bottom: 32px; }
 .contact::before {
   content: ""; position: absolute; width: 520px; aspect-ratio: 1; border-radius: 50%; right: -160px; bottom: -280px;
   background: radial-gradient(circle, rgba(242, 216, 48, .55) 0%, rgba(250, 56, 63, .35) 40%, rgba(91, 22, 38, 0) 70%);
@@ -388,7 +440,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .contact .wrap { position: relative; }
 .contact h2 { font-size: var(--step-4); }
 .contact .lede { font-size: var(--step-1); color: var(--wine-soft); max-width: 46ch; margin-top: 16px; }
-.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 40px; max-width: 760px; }
 .link-card {
   display: grid; gap: 6px; padding: 20px; border-radius: var(--radius); text-decoration: none;
   background: rgba(255, 244, 238, .08); box-shadow: inset 0 0 0 1.5px rgba(255, 244, 238, .18); min-width: 0;
@@ -398,10 +450,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 .link-card svg { width: 26px; height: 26px; }
 .link-card span { color: var(--wine-soft); font-size: var(--step--1); }
 .link-card b { font-size: var(--step-1); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
-.copy-btn {
-  background: var(--sun); color: #2a0f16; border: 0; border-radius: 999px; padding: 6px 14px; min-height: 36px;
-  font: 600 var(--step--1) var(--body); cursor: pointer;
-}
 .foot { margin-top: 64px; padding-top: 20px; border-top: 1.5px solid rgba(255, 244, 238, .18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--wine-soft); font-size: var(--step--1); }
 
 /* Responsive */
@@ -418,7 +466,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .ach-grid, .links { grid-template-columns: 1fr 1fr; }
   .val { grid-template-columns: 1fr; gap: 8px; }
   .about-photo { max-width: 440px; }
-  .proj-alt .site-shot { order: -1; }
+  .proj-alt .site-shot, .proj-alt .phone-wrap { order: -1; }
   .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
@@ -451,13 +499,18 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         </svg>
         <span>Benjamin Guiam</span>
       </a>
-      <ul>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6 6 18"/></svg>
+        <span>Menu</span>
+      </button>
+      <ul id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#strengths">Strengths</a></li>
         <li><a href="#values">Values</a></li>
         <li><a href="#vision">Vision</a></li>
         <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
       </ul>
       <a class="btn btn-primary" href="#contact">Get in touch</a>
@@ -837,6 +890,33 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
     </div>
   </section>
 
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills and tools</h2>
+        <p>The apps I use to draw, design, present and edit.</p>
+      </div>
+      <ul class="tools">
+        <li class="tool">
+          <img src="assets/tools/procreate.webp" width="96" height="96" alt="" loading="lazy">
+          <div><h3>Procreate</h3><p>Digital drawing and painting.</p></div>
+        </li>
+        <li class="tool">
+          <img src="assets/tools/figma.webp" width="96" height="96" alt="" loading="lazy">
+          <div><h3>Figma</h3><p>Designing app screens and clickable prototypes, like my Grade 11 PETA.</p></div>
+        </li>
+        <li class="tool">
+          <img src="assets/tools/canva.webp" width="96" height="96" alt="" loading="lazy">
+          <div><h3>Canva</h3><p>Slides, posters and graphics, like my Claret Talks deck and Odysseus card.</p></div>
+        </li>
+        <li class="tool">
+          <img src="assets/tools/capcut.webp" width="96" height="96" alt="" loading="lazy">
+          <div><h3>CapCut</h3><p>Cutting and editing videos.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section id="projects">
     <div class="wrap">
       <div class="section-head">
@@ -884,6 +964,49 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           </button>
         </div>
       </div>
+      <div class="proj">
+        <div class="deck">
+          <button class="zoom deck-cover" type="button" data-full="assets/claret-talks/slide-1.webp" data-group="claret" data-caption="Claret Talks, slide 1 of 8" aria-label="View the slides, starting with slide 1 of 8">
+            <img src="assets/claret-talks/slide-1.webp" width="1280" height="720" alt="Title slide: Addressing Leadership Abuse in an Ethical Workspace, Claret Talks 2024, by Guiam, Benjamin Matthew R., 11-St. Joseph Husband of Mary." loading="lazy">
+          </button>
+          <ul class="deck-thumbs" aria-label="More slides">
+            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-2.webp" data-group="claret" data-caption="Claret Talks, slide 2 of 8" aria-label="View slide 2 of 8"><img src="assets/claret-talks/slide-2-thumb.webp" width="480" height="270" alt="Slide 2" loading="lazy"></button></li>
+            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-3.webp" data-group="claret" data-caption="Claret Talks, slide 3 of 8" aria-label="View slide 3 of 8"><img src="assets/claret-talks/slide-3-thumb.webp" width="480" height="270" alt="Slide 3" loading="lazy"></button></li>
+            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-4.webp" data-group="claret" data-caption="Claret Talks, slide 4 of 8" aria-label="View slide 4 of 8"><img src="assets/claret-talks/slide-4-thumb.webp" width="480" height="270" alt="Slide 4" loading="lazy"></button></li>
+            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-5.webp" data-group="claret" data-caption="Claret Talks, slide 5 of 8" aria-label="View slide 5 of 8"><img src="assets/claret-talks/slide-5-thumb.webp" width="480" height="270" alt="Slide 5" loading="lazy"></button></li>
+            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-6.webp" data-group="claret" data-caption="Claret Talks, slide 6 of 8" aria-label="View slide 6 of 8"><img src="assets/claret-talks/slide-6-thumb.webp" width="480" height="270" alt="Slide 6" loading="lazy"></button></li>
+            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-7.webp" data-group="claret" data-caption="Claret Talks, slide 7 of 8" aria-label="View slide 7 of 8"><img src="assets/claret-talks/slide-7-thumb.webp" width="480" height="270" alt="Slide 7" loading="lazy"></button></li>
+            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-8.webp" data-group="claret" data-caption="Claret Talks, slide 8 of 8" aria-label="View slide 8 of 8"><img src="assets/claret-talks/slide-8-thumb.webp" width="480" height="270" alt="Slide 8" loading="lazy"></button></li>
+          </ul>
+        </div>
+        <div class="proj-copy">
+          <p class="kind">Talk and slide deck · Claret Talks 2024</p>
+          <h3>Addressing Leadership Abuse in an Ethical Workspace</h3>
+          <p>Claret Talks is a school event where each student creates a topic that fits their strand and presents it to an audience. My talk looked at how leadership abuse hurts people at work, and what an effective leader does instead.</p>
+          <ul class="abilities" aria-label="Talk outline">
+            <li><b>The problem:</b> mental and emotional health issues, lower job satisfaction and higher turnover.</li>
+            <li><b>The answer:</b> five traits of an effective leader: supportive, trustworthy, influential, accountable and confident.</li>
+            <li><b>The deck:</b> 8 slides made in Canva, presented in Grade 11.</li>
+          </ul>
+          <div><button class="btn btn-ghost" type="button" data-full="assets/claret-talks/slide-1.webp" data-group="claret" data-caption="Claret Talks, slide 1 of 8">Flip through the slides</button></div>
+        </div>
+      </div>
+      <div class="proj proj-alt">
+        <div class="proj-copy">
+          <p class="kind">App prototype · Figma</p>
+          <h3>Grade 11 PETA: app prototype</h3>
+          <p>An interactive app prototype I designed in Figma for a Grade 11 PETA (performance task). You can tap through its screens like a real app.</p>
+          <div><a class="btn btn-primary" href="https://www.figma.com/proto/FYo6rXgHQH0ZGJ7jyU75J6/GUIAM_PETA?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;t=0NVGB0z7V6TCeriv-1" target="_blank" rel="noopener">Open the prototype in Figma
+            <span class="knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+        </div>
+        <div class="phone-wrap">
+          <a class="phone" href="https://www.figma.com/proto/FYo6rXgHQH0ZGJ7jyU75J6/GUIAM_PETA?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;t=0NVGB0z7V6TCeriv-1" target="_blank" rel="noopener" aria-label="Open the Grade 11 PETA prototype in Figma">
+            <img src="assets/tools/figma.webp" width="96" height="96" alt="" loading="lazy">
+            <b>GUIAM_PETA</b>
+            <span>Tap to open the prototype</span>
+          </a>
+        </div>
+      </div>
       <div class="soon">
         <b>More projects on the way</b>
         <p>I'm adding new work from my Gamification and Design classes as I finish it. Check back soon.</p>
@@ -896,14 +1019,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       <h2>Let's connect.</h2>
       <p class="lede">Whether it's a class project, a game idea or a chat about drawing, I'd love to hear from you.</p>
       <div class="links">
-        <div class="link-card">
-          <div class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <button class="copy-btn" type="button" id="copy-phone" data-copy="09669574156">Copy number</button>
-          </div>
-          <span>Phone</span>
-          <b id="phone-text">0966 957 4156</b>
-        </div>
         <a class="link-card" href="https://www.instagram.com/odyzzeuz233/" target="_blank" rel="noopener">
           <div class="ic">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -930,24 +1045,54 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 <dialog class="lightbox" id="lightbox" aria-label="Full-size image">
   <form method="dialog"><button class="lb-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></form>
   <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous slide" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="lb-nav lb-next" type="button" aria-label="Next slide" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </dialog>
 
 <script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), list = document.getElementById('nav-links');
+  if (!btn || !list) return;
+  function set(open) { list.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+  list.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && list.classList.contains('open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav-inner')) set(false); });
+})();
 (function () {
   var dlg = document.getElementById('lightbox');
   var img = document.getElementById('lb-img');
   var cap = document.getElementById('lb-cap');
   if (!dlg || typeof dlg.showModal !== 'function') return;
+  var prev = dlg.querySelector('.lb-prev'), next = dlg.querySelector('.lb-next');
+  var group = [], idx = 0;
+  function render(b) {
+    var label = b.getAttribute('data-caption') || '';
+    img.src = b.getAttribute('data-full');
+    var inner = b.querySelector('img');
+    img.alt = inner ? inner.alt : label;
+    cap.textContent = label;
+  }
+  function step(d) { if (group.length < 2) return; idx = (idx + d + group.length) % group.length; render(group[idx]); }
   document.querySelectorAll('[data-full]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var label = b.getAttribute('data-caption') || '';
-      img.src = b.getAttribute('data-full');
-      var inner = b.querySelector('img');
-      img.alt = inner ? inner.alt : label;
-      cap.textContent = label;
+      var g = b.getAttribute('data-group');
+      group = [];
+      if (g) {
+        var seen = {};
+        document.querySelectorAll('[data-group="' + g + '"]').forEach(function (x) {
+          var f = x.getAttribute('data-full'); if (!seen[f]) { seen[f] = 1; group.push(x); }
+        });
+        idx = group.findIndex(function (x) { return x.getAttribute('data-full') === b.getAttribute('data-full'); });
+      }
+      prev.hidden = next.hidden = group.length < 2;
+      render(b);
       dlg.showModal();
     });
   });
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 (function () {
@@ -998,23 +1143,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   });
   var m = /^#top-(drawing|games|comics|movies)$/.exec(location.hash);
   if (m) { show(m[1]); section.scrollIntoView({ block: 'start' }); } else { show('games'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-})();
-(function () {
-  var btn = document.getElementById('copy-phone');
-  if (!btn) return;
-  btn.addEventListener('click', function () {
-    var value = btn.getAttribute('data-copy');
-    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy number'; }, 2000); };
-    var fallback = function () {
-      var r = document.createRange(); r.selectNodeContents(document.getElementById('phone-text'));
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Selected, press Ctrl+C';
-    };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done, fallback);
-      else fallback();
-    } catch (e) { fallback(); }
-  });
 })();
 </script>
 </body>
