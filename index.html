@@ -204,13 +204,20 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .tab[data-k="comics"] { --tc: var(--flame-deep); --tc-ink: #ffffff; }
 .tab[data-k="movies"] { --tc: var(--wine); --tc-ink: var(--on-wine); }
 .tab { display: inline-flex; align-items: center; text-decoration: none; }
-.favs:has(#top-drawing:target, #top-drawing :target) .tab[data-k="drawing"],
-.favs:has(#top-games:target) .tab[data-k="games"],
-.favs:not(:has(:target)) .tab[data-k="games"],
-.favs:has(#top-comics:target) .tab[data-k="comics"],
-.favs:has(#top-movies:target) .tab[data-k="movies"] { background: var(--tc); color: var(--tc-ink); box-shadow: none; }
-.panel { display: none; scroll-margin-top: 190px; }
-.panel:target, .panel:has(:target), .favs:not(:has(:target)) #top-games { display: block; }
+.favs:has(#top-games:target, #show-games:target, #panel-games :target) .tab[data-k="games"],
+.favs:has(#top-drawing:target, #show-drawing:target, #panel-drawing :target) .tab[data-k="drawing"],
+.favs:has(#top-comics:target, #show-comics:target, #panel-comics :target) .tab[data-k="comics"],
+.favs:has(#top-movies:target, #show-movies:target, #panel-movies :target) .tab[data-k="movies"],
+.favs:not(:has(:target)) .tab[data-k="games"] { background: var(--tc); color: var(--tc-ink); box-shadow: none; }
+.markers { position: relative; height: 0; }
+.jump { position: absolute; top: 0; scroll-margin-top: 96px; }
+.marker { display: none; }
+.panel { display: none; }
+.favs:has(#top-games:target, #show-games:target, #panel-games :target) #panel-games,
+.favs:has(#top-drawing:target, #show-drawing:target, #panel-drawing :target) #panel-drawing,
+.favs:has(#top-comics:target, #show-comics:target, #panel-comics :target) #panel-comics,
+.favs:has(#top-movies:target, #show-movies:target, #panel-movies :target) #panel-movies,
+.favs:not(:has(:target)) #panel-games { display: block; }
 .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; margin-bottom: 22px; }
 .panel-head h3 { font-size: var(--step-2); }
 .panel-head p { color: var(--ink-soft); }
@@ -613,13 +620,19 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <h2>My top 5s</h2>
         <p>My favorites from each of my hobbies.</p>
       </div>
+      <div class="markers" aria-hidden="true">
+        <span class="jump" id="top-games"></span><span class="marker" id="show-games"></span>
+        <span class="jump" id="top-drawing"></span><span class="marker" id="show-drawing"></span>
+        <span class="jump" id="top-comics"></span><span class="marker" id="show-comics"></span>
+        <span class="jump" id="top-movies"></span><span class="marker" id="show-movies"></span>
+      </div>
       <nav class="tabs" aria-label="Hobbies">
-        <a class="tab" href="#top-games" data-k="games">Video games</a>
-        <a class="tab" href="#top-drawing" data-k="drawing">Drawing</a>
-        <a class="tab" href="#top-comics" data-k="comics">Comics</a>
-        <a class="tab" href="#top-movies" data-k="movies">Movies</a>
+        <a class="tab" href="#show-games" data-k="games">Video games</a>
+        <a class="tab" href="#show-drawing" data-k="drawing">Drawing</a>
+        <a class="tab" href="#show-comics" data-k="comics">Comics</a>
+        <a class="tab" href="#show-movies" data-k="movies">Movies</a>
       </nav>
-      <div class="panel" id="top-games" data-k="games">
+      <div class="panel" id="panel-games" data-k="games">
         <div class="panel-head"><h3>My top 5 video games</h3><p>The games I keep coming back to.</p></div>
         <ol class="picks">
           <li class="pick">
@@ -661,7 +674,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           </figure>
         </div>
       </div>
-      <div class="panel" id="top-drawing" data-k="drawing">
+      <div class="panel" id="panel-drawing" data-k="drawing">
         <div class="panel-head"><h3>My top 5 drawings</h3><p>My own work, from my favorite down. Select a drawing to see it full size.</p></div>
         <ol class="picks">
           <li class="pick">
@@ -686,47 +699,47 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           </li>
         </ol>
   <div class="lb" id="view-drawing-1" role="dialog" aria-label="Ahsoka Tano">
-    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <a class="lb-backdrop" href="#show-drawing" tabindex="-1" aria-hidden="true"></a>
     <figure class="lb-body">
       <img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy">
       <figcaption>Ahsoka Tano</figcaption>
-      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-close" href="#show-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </figure>
   </div>
   <div class="lb" id="view-drawing-2" role="dialog" aria-label="Knight with a greatsword">
-    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <a class="lb-backdrop" href="#show-drawing" tabindex="-1" aria-hidden="true"></a>
     <figure class="lb-body">
       <img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy">
       <figcaption>Knight with a greatsword</figcaption>
-      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-close" href="#show-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </figure>
   </div>
   <div class="lb" id="view-drawing-3" role="dialog" aria-label="Spider-Man sketches">
-    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <a class="lb-backdrop" href="#show-drawing" tabindex="-1" aria-hidden="true"></a>
     <figure class="lb-body">
       <img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy">
       <figcaption>Spider-Man sketches</figcaption>
-      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-close" href="#show-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </figure>
   </div>
   <div class="lb" id="view-drawing-4" role="dialog" aria-label="Crouching masked giant">
-    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <a class="lb-backdrop" href="#show-drawing" tabindex="-1" aria-hidden="true"></a>
     <figure class="lb-body">
       <img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy">
       <figcaption>Crouching masked giant</figcaption>
-      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-close" href="#show-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </figure>
   </div>
   <div class="lb" id="view-drawing-5" role="dialog" aria-label="Warden drawing from For Honor">
-    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <a class="lb-backdrop" href="#show-drawing" tabindex="-1" aria-hidden="true"></a>
     <figure class="lb-body">
       <img src="assets/drawings/drawing-5.webp" alt="Colored drawing of the Warden from For Honor in bronze plate armor, with a teal visor and glowing red eyes." loading="lazy">
       <figcaption>Warden drawing from For Honor</figcaption>
-      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-close" href="#show-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </figure>
   </div>
       </div>
-      <div class="panel" id="top-comics" data-k="comics">
+      <div class="panel" id="panel-comics" data-k="comics">
         <div class="panel-head"><h3>My top 5 comics</h3><p>The stories I'd recommend to anyone who asks.</p></div>
         <ol class="picks">
           <li class="pick">
@@ -756,7 +769,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           </li>
         </ol>
       </div>
-      <div class="panel" id="top-movies" data-k="movies">
+      <div class="panel" id="panel-movies" data-k="movies">
         <div class="panel-head"><h3>My top 5 movies</h3><p>The movies I can rewatch any time.</p></div>
         <ol class="picks">
           <li class="pick">
