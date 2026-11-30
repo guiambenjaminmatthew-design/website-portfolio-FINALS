@@ -25,7 +25,6 @@
   --line: #f1d3c8;
   --sky-top: #f7a48e;
   --sky-mid: #ffcf9e;
-  --cloud: rgba(255, 255, 255, .85);
   --on-wine: #fff4ee;
   --wine-soft: #f3c9be;
   --display: "Young Serif", "Georgia", "Times New Roman", serif;
@@ -43,13 +42,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ink: #fdeee6; --ink-soft: #e6bfb5; --paper: #1d0a10; --card: #2a1118; --line: #4a222b;
-    --sky-top: #6b2230; --sky-mid: #3a1420; --cloud: rgba(255, 220, 200, .10);
+    --sky-top: #6b2230; --sky-mid: #3a1420;
     --wine: #3d0e19; --on-wine: #fff4ee; --wine-soft: #f3c9be; --glyph-filter: invert(1); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ink: #fdeee6; --ink-soft: #e6bfb5; --paper: #1d0a10; --card: #2a1118; --line: #4a222b;
-  --sky-top: #6b2230; --sky-mid: #3a1420; --cloud: rgba(255, 220, 200, .10);
+  --sky-top: #6b2230; --sky-mid: #3a1420;
   --wine: #3d0e19; --on-wine: #fff4ee; --wine-soft: #f3c9be; --glyph-filter: invert(1); color-scheme: dark;
 }
 
@@ -78,7 +77,6 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 .section-head { display: grid; gap: 14px; max-width: 640px; margin-bottom: clamp(28px, 4vw, 48px); }
 .section-head h2 { font-size: var(--step-3); }
 .section-head p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
-.squiggle { display: block; width: 120px; height: 12px; color: var(--flame); }
 
 /* Buttons */
 .btn {
@@ -140,9 +138,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero {
   position: relative; overflow: hidden;
   background:
-    radial-gradient(ellipse 30% 9% at 12% 34%, var(--cloud), transparent 70%),
-    radial-gradient(ellipse 24% 7% at 86% 22%, var(--cloud), transparent 70%),
-    radial-gradient(ellipse 40% 10% at 70% 88%, var(--cloud), transparent 70%),
     linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--paper) 100%);
   margin-top: calc(-1 * (env(safe-area-inset-top, 0px) + 80px));
   padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
@@ -167,15 +162,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   border: 10px solid var(--paper); box-shadow: 0 24px 60px rgba(91, 22, 38, .28); background: var(--wine);
 }
 .doorway .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.doorway .tag {
-  position: absolute; right: -6px; bottom: 34px; background: var(--flame-deep); color: #ffffff; font-weight: 700;
-  padding: 10px 16px; border-radius: 14px; transform: rotate(-4deg); font-size: var(--step--1);
-  box-shadow: 0 10px 24px rgba(91, 22, 38, .25);
-}
 @keyframes rise { from { transform: translateY(40%); opacity: .3; } to { transform: none; opacity: 1; } }
 
 .facts {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 40px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 40px;
   border-top: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
 .fact { padding: 18px 18px 4px 0; display: grid; gap: 4px; }
@@ -466,7 +456,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .hero-grid, .about-grid, .proj, .growing, .vm-grid { grid-template-columns: 1fr; }
   .hero-copy { padding-bottom: 0; }
   .doorway { width: min(100%, 340px); }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timeline { grid-template-columns: 1fr 1fr; row-gap: 32px; }
   .timeline::before { display: none; }
   .str-grid { grid-template-columns: 1fr 1fr; }
@@ -479,6 +468,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
+  .facts { grid-template-columns: 1fr; }
   .stairs-row { grid-template-columns: 1fr 1fr; }
   .step:nth-child(n) { min-height: 130px; }
   .timeline, .str-grid, .ach-grid, .links { grid-template-columns: 1fr; }
@@ -565,13 +555,11 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           <div class="frame">
             <img src="assets/benjamin.webp" width="848" height="1264" alt="Benjamin smiling in a red graduation gown and silver Batch 2026 stole, holding his cap, in front of a stage lined with flowers.">
           </div>
-          <p class="tag">Batch 2026 graduate</p>
         </div>
       </div>
       <div class="facts">
-        <div class="fact"><b>1st year</b><span>BS Entertainment &amp; Multimedia Computing</span></div>
-        <div class="fact"><b>Gamification</b><span>and Design major at CIIT</span></div>
-        <div class="fact"><b>3 awards</b><span>in Practical Research, Grades 11 and 12</span></div>
+        <div class="fact"><b>1st year</b><span>BS Entertainment &amp; Multimedia Computing, major in Gamification and Design</span></div>
+        <div class="fact"><b>3 awards</b><span>in Grades 11 and 12, Claret School</span></div>
         <div class="fact"><b>Honor student</b><span>Grade 10, Torch of Life Academy</span></div>
       </div>
     </div>
@@ -585,7 +573,6 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </figure>
       <div class="about-copy">
         <h2>Hi, I'm Benjamin.</h2>
-        <svg class="squiggle" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-8 28 0"/></svg>
         <p>I'm someone who puts being helpful and kind first, and I value real connection with people.</p>
         <p>I'm a first-year student taking a BS in Entertainment &amp; Multimedia Computing at CIIT, majoring in Gamification and Design.</p>
         <p>When I'm not studying, you'll find me drawing, playing video games, reading comics or watching movies.</p>
@@ -827,7 +814,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           <span class="when">Grades 11 and 12 · 2024 to 2026</span>
           <h3>Claret School of Quezon City</h3>
           <p>Senior high school</p>
-          <span class="badge">3 research awards</span>
+          <span class="badge">3 awards</span>
         </li>
         <li class="stop">
           <img class="stop-logo" src="assets/schools/ciit.webp" width="64" height="64" alt="CIIT logo" loading="lazy">
@@ -939,8 +926,8 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <article class="ach">
           <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
           <span class="when">Grade 11</span>
-          <h3>Best Interview</h3>
-          <p>Practical Research 1, Claret School of Quezon City</p>
+          <h3>E-Talks Special Recognition Award</h3>
+          <p>Claret School of Quezon City</p>
         </article>
         <article class="ach">
           <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
