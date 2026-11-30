@@ -110,24 +110,29 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav ul a { display: block; padding: 8px 9px; border-radius: 999px; text-decoration: none; font-size: var(--step--1); font-weight: 500; }
 .nav ul a:hover { background: color-mix(in srgb, var(--sun) 45%, transparent); }
 .nav .btn { min-height: 44px; padding: 4px 18px; font-size: var(--step--1); }
-.menu-btn { display: none; }
+.menu-btn, .mobile-menu { display: none; }
+.mobile-menu { position: fixed; inset: 0; z-index: 30; }
+.menu-backdrop { position: absolute; inset: 0; }
+.menu-panel {
+  position: absolute; top: calc(env(safe-area-inset-top, 0px) + 80px);
+  left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+  padding: 10px; border-radius: 24px; background: var(--paper); box-shadow: 0 16px 40px rgba(91, 22, 38, .22);
+}
+.menu-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.menu-panel a { display: block; padding: 12px 16px; border-radius: 999px; text-decoration: none; font-weight: 500; }
+.menu-panel a:hover { background: color-mix(in srgb, var(--sun) 45%, transparent); }
 .nav ul a { white-space: nowrap; }
 @media (max-width: 1199px) {
-  .nav-inner { position: relative; }
+  .nav ul { display: none; }
   .menu-btn {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; margin-left: auto;
-    border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 600 var(--step--1) var(--body); cursor: pointer;
+    border: 0; border-radius: 999px; background: transparent; text-decoration: none; color: var(--ink); font: 600 var(--step--1) var(--body); cursor: pointer;
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent);
   }
   .menu-btn svg { width: 20px; height: 20px; }
-  .menu-btn .m-close, .menu-btn[aria-expanded="true"] .m-open { display: none; }
-  .menu-btn[aria-expanded="true"] .m-close { display: inline; }
-  .nav ul {
-    display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); flex-direction: column; gap: 2px; padding: 10px;
-    background: var(--paper); border-radius: 24px; box-shadow: 0 16px 40px rgba(91, 22, 38, .22);
-  }
-  .nav ul.open { display: flex; }
-  .nav ul a { padding: 12px 16px; font-size: var(--step-0); }
+  .menu-close, body:has(#menu:target) .menu-open { display: none; }
+  body:has(#menu:target) .menu-close { display: inline-flex; }
+  .mobile-menu:target { display: block; }
 }
 @media (max-width: 600px) { .mark span { display: none; } }
 
@@ -208,10 +213,14 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .tab[data-k="games"] { --tc: var(--coral); --tc-ink: #2a0f16; }
 .tab[data-k="comics"] { --tc: var(--flame-deep); --tc-ink: #ffffff; }
 .tab[data-k="movies"] { --tc: var(--wine); --tc-ink: var(--on-wine); }
-.tab[aria-selected="true"] { background: var(--tc); color: var(--tc-ink); box-shadow: none; }
-.js .panel:not(.active) { display: none; }
-.panel + .panel { margin-top: 64px; }
-.js .panel + .panel { margin-top: 0; }
+.tab { display: inline-flex; align-items: center; text-decoration: none; }
+.favs:has(#top-drawing:target, #top-drawing :target) .tab[data-k="drawing"],
+.favs:has(#top-games:target) .tab[data-k="games"],
+.favs:not(:has(:target)) .tab[data-k="games"],
+.favs:has(#top-comics:target) .tab[data-k="comics"],
+.favs:has(#top-movies:target) .tab[data-k="movies"] { background: var(--tc); color: var(--tc-ink); box-shadow: none; }
+.panel { display: none; scroll-margin-top: 190px; }
+.panel:target, .panel:has(:target), .favs:not(:has(:target)) #top-games { display: block; }
 .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; margin-bottom: 22px; }
 .panel-head h3 { font-size: var(--step-2); }
 .panel-head p { color: var(--ink-soft); }
@@ -239,23 +248,24 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .panel[data-k="movies"] .cover.ph { --ph1: var(--wine); --ph2: #2a0f16; --ph-ink: #fff4ee; }
 .cover.paper { background: #ffffff; aspect-ratio: 4 / 5; }
 .cover.paper img { object-fit: contain; padding: 10px; }
-.zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
-.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 900px); max-height: 92vh; overflow: visible; }
-.lightbox::backdrop { background: rgba(20, 5, 10, .82); }
-.lightbox figure { margin: 0; display: grid; gap: 12px; justify-items: center; }
-.lightbox img { max-width: 100%; max-height: 80vh; width: auto; height: auto; border-radius: 12px; background: #ffffff; }
-.lightbox figcaption { color: #fff4ee; font-weight: 600; text-align: center; }
+.zoom { display: block; width: 100%; height: 100%; cursor: zoom-in; border-radius: inherit; }
+.lb { display: none; position: fixed; inset: 0; z-index: 100; place-items: center; padding: 64px 16px 24px; }
+.lb:target { display: grid; }
+html:has(.lb:target) { overflow: hidden; }
+.lb-backdrop { position: absolute; inset: 0; background: rgba(20, 5, 10, .86); cursor: zoom-out; }
+.lb-body { position: relative; margin: 0; display: grid; gap: 12px; justify-items: center; max-width: min(92vw, 900px); }
+.lb-body img { max-width: 100%; max-height: 78vh; width: auto; height: auto; border-radius: 12px; background: #ffffff; }
+.lb-body figcaption { color: #fff4ee; font-weight: 600; text-align: center; }
 .lb-close {
-  position: absolute; top: -16px; right: -16px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  position: absolute; top: -16px; right: -16px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; text-decoration: none;
   display: grid; place-items: center; background: var(--sun); color: #2a0f16; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
 }
 .lb-nav {
-  position: absolute; top: calc(50% - 40px); width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  position: absolute; top: calc(50% - 40px); width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; text-decoration: none;
   display: grid; place-items: center; background: #fff4ee; color: #2a0f16; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
 }
 .lb-prev { left: -24px; }
 .lb-next { right: -24px; }
-.lb-nav[hidden] { display: none; }
 @media (max-width: 560px) { .lb-close { top: -52px; right: 0; } .lb-prev { left: 4px; } .lb-next { right: 4px; } }
 .moments-head { margin: 40px 0 16px; font-size: var(--step-1); font-family: var(--display); font-weight: 400; }
 .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -267,7 +277,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .moment svg { width: 40px; height: 40px; color: var(--sun); }
 .moment span { font-size: var(--step--1); color: #f3c9be; }
 .moment.clip { position: relative; display: block; padding: 0; border: 0; background: #2a0f16; box-shadow: 0 10px 24px rgba(91, 22, 38, .2); }
-.moment video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.moment video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .moment.clip figcaption {
   position: absolute; left: 10px; bottom: 10px; right: 10px; justify-self: start; width: fit-content; max-width: calc(100% - 20px);
   background: rgba(42, 15, 22, .82); color: #fff4ee; padding: 4px 12px; border-radius: 999px; font-size: var(--step--1); font-weight: 600;
@@ -411,7 +421,7 @@ a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22,
 .deck-cover img { box-shadow: 0 24px 50px rgba(91, 22, 38, .28); }
 .deck-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .deck-thumbs img { border-radius: 6px; box-shadow: 0 0 0 1.5px var(--line); }
-.deck-thumbs .zoom:hover img, .deck-cover:hover img { outline: 3px solid var(--sun); outline-offset: 1px; }
+.deck-thumbs .zoom:hover img, .deck-cover:hover img, .zoom:focus-visible img { outline: 3px solid var(--sun); outline-offset: 1px; }
 .phone-wrap { display: grid; place-items: center; }
 .phone {
   width: min(100%, 220px); aspect-ratio: 9 / 16; border-radius: 34px; padding: 24px; text-decoration: none;
@@ -497,10 +507,14 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         </svg>
         <span>Benjamin Matthew R. Guiam</span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6 6 18"/></svg>
+      <a class="menu-btn menu-open" href="#menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <span>Menu</span>
-      </button>
+      </a>
+      <a class="menu-btn menu-close" href="#close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <span>Close</span>
+      </a>
       <ul id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#education">Education</a></li>
@@ -515,6 +529,21 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
     </nav>
   </div>
 </header>
+<div class="mobile-menu" id="menu">
+  <a class="menu-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+  <nav class="menu-panel" aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#strengths">Strengths</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+</div>
 
 <main id="main">
   <div class="hero" id="top">
@@ -597,38 +626,78 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <h2>My top 5s</h2>
         <p>My favorites from each of my hobbies.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Hobbies">
-        <button class="tab" type="button" role="tab" id="tab-drawing" data-k="drawing" aria-controls="top-drawing" aria-selected="false">Drawing</button>
-        <button class="tab" type="button" role="tab" id="tab-games" data-k="games" aria-controls="top-games" aria-selected="false">Video games</button>
-        <button class="tab" type="button" role="tab" id="tab-comics" data-k="comics" aria-controls="top-comics" aria-selected="false">Comics</button>
-        <button class="tab" type="button" role="tab" id="tab-movies" data-k="movies" aria-controls="top-movies" aria-selected="false">Movies</button>
-      </div>
-      <div class="panel" role="tabpanel" id="top-drawing" data-k="drawing" aria-labelledby="tab-drawing">
+      <nav class="tabs" aria-label="Hobbies">
+        <a class="tab" href="#top-drawing" data-k="drawing">Drawing</a>
+        <a class="tab" href="#top-games" data-k="games">Video games</a>
+        <a class="tab" href="#top-comics" data-k="comics">Comics</a>
+        <a class="tab" href="#top-movies" data-k="movies">Movies</a>
+      </nav>
+      <div class="panel" id="top-drawing" data-k="drawing">
         <div class="panel-head"><h3>My top 5 drawings</h3><p>My own work, from my favorite down. Select a drawing to see it full size.</p></div>
         <ol class="picks">
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#1</span><button class="zoom" type="button" data-full="assets/drawings/drawing-1.webp" data-caption="Ahsoka Tano" aria-label="View Ahsoka Tano full size"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy"></button></figure>
+            <figure class="cover paper"><span class="rank">#1</span><a class="zoom" href="#view-drawing-1" aria-label="View Ahsoka Tano full size"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy"></a></figure>
             <h4>Ahsoka Tano</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#2</span><button class="zoom" type="button" data-full="assets/drawings/drawing-2.webp" data-caption="Knight with a greatsword" aria-label="View Knight with a greatsword full size"><img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy"></button></figure>
+            <figure class="cover paper"><span class="rank">#2</span><a class="zoom" href="#view-drawing-2" aria-label="View Knight with a greatsword full size"><img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy"></a></figure>
             <h4>Knight with a greatsword</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#3</span><button class="zoom" type="button" data-full="assets/drawings/drawing-3.webp" data-caption="Spider-Man sketches" aria-label="View Spider-Man sketches full size"><img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy"></button></figure>
+            <figure class="cover paper"><span class="rank">#3</span><a class="zoom" href="#view-drawing-3" aria-label="View Spider-Man sketches full size"><img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy"></a></figure>
             <h4>Spider-Man sketches</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#4</span><button class="zoom" type="button" data-full="assets/drawings/drawing-4.webp" data-caption="Crouching masked giant" aria-label="View Crouching masked giant full size"><img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy"></button></figure>
+            <figure class="cover paper"><span class="rank">#4</span><a class="zoom" href="#view-drawing-4" aria-label="View Crouching masked giant full size"><img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy"></a></figure>
             <h4>Crouching masked giant</h4>
           </li>
           <li class="pick">
-            <figure class="cover paper"><span class="rank">#5</span><button class="zoom" type="button" data-full="assets/drawings/drawing-5.webp" data-caption="Warden drawing from For Honor" aria-label="View Warden drawing from For Honor full size"><img src="assets/drawings/drawing-5.webp" alt="Colored drawing of the Warden from For Honor in bronze plate armor, with a teal visor and glowing red eyes." loading="lazy"></button></figure>
+            <figure class="cover paper"><span class="rank">#5</span><a class="zoom" href="#view-drawing-5" aria-label="View Warden drawing from For Honor full size"><img src="assets/drawings/drawing-5.webp" alt="Colored drawing of the Warden from For Honor in bronze plate armor, with a teal visor and glowing red eyes." loading="lazy"></a></figure>
             <h4>Warden drawing from For Honor</h4>
           </li>
         </ol>
+  <div class="lb" id="view-drawing-1" role="dialog" aria-label="Ahsoka Tano">
+    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy">
+      <figcaption>Ahsoka Tano</figcaption>
+      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-2" role="dialog" aria-label="Knight with a greatsword">
+    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy">
+      <figcaption>Knight with a greatsword</figcaption>
+      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-3" role="dialog" aria-label="Spider-Man sketches">
+    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy">
+      <figcaption>Spider-Man sketches</figcaption>
+      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-4" role="dialog" aria-label="Crouching masked giant">
+    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy">
+      <figcaption>Crouching masked giant</figcaption>
+      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-5" role="dialog" aria-label="Warden drawing from For Honor">
+    <a class="lb-backdrop" href="#top-drawing" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-5.webp" alt="Colored drawing of the Warden from For Honor in bronze plate armor, with a teal visor and glowing red eyes." loading="lazy">
+      <figcaption>Warden drawing from For Honor</figcaption>
+      <a class="lb-close" href="#top-drawing" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
       </div>
-      <div class="panel" role="tabpanel" id="top-games" data-k="games" aria-labelledby="tab-games">
+      <div class="panel" id="top-games" data-k="games">
         <div class="panel-head"><h3>My top 5 video games</h3><p>The games I keep coming back to.</p></div>
         <ol class="picks">
           <li class="pick">
@@ -660,17 +729,17 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         <h4 class="moments-head">My best in-game moments</h4>
         <div class="moments">
           <figure class="moment clip">
-            <video src="assets/clips/clip-1.mp4" poster="assets/clips/clip-1-poster.webp" muted loop playsinline preload="none" tabindex="0" aria-label="Counter-Strike 2 clip: winning a round on Ancient. Select to pause or play."></video>
+            <video src="assets/clips/clip-1.mp4" poster="assets/clips/clip-1-poster.webp" autoplay muted loop playsinline controls aria-label="Counter-Strike 2 clip: winning a round on Ancient."></video>
           </figure>
           <figure class="moment clip">
-            <video src="assets/clips/clip-2.mp4" poster="assets/clips/clip-2-poster.webp" muted loop playsinline preload="none" tabindex="0" aria-label="Counter-Strike 2 clip: an AWP round on Ancient that ends with me as MVP. Select to pause or play."></video>
+            <video src="assets/clips/clip-2.mp4" poster="assets/clips/clip-2-poster.webp" autoplay muted loop playsinline controls aria-label="Counter-Strike 2 clip: an AWP round on Ancient that ends with me as MVP."></video>
           </figure>
           <figure class="moment clip">
-            <video src="assets/clips/clip-3.mp4" poster="assets/clips/clip-3-poster.webp" muted loop playsinline preload="none" tabindex="0" aria-label="Destiny 2 Crucible clip: a triple kill. Select to pause or play."></video>
+            <video src="assets/clips/clip-3.mp4" poster="assets/clips/clip-3-poster.webp" autoplay muted loop playsinline controls aria-label="Destiny 2 Crucible clip: a triple kill."></video>
           </figure>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="top-comics" data-k="comics" aria-labelledby="tab-comics">
+      <div class="panel" id="top-comics" data-k="comics">
         <div class="panel-head"><h3>My top 5 comics</h3><p>The stories I'd recommend to anyone who asks.</p></div>
         <ol class="picks">
           <li class="pick">
@@ -700,7 +769,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
           </li>
         </ol>
       </div>
-      <div class="panel" role="tabpanel" id="top-movies" data-k="movies" aria-labelledby="tab-movies">
+      <div class="panel" id="top-movies" data-k="movies">
         <div class="panel-head"><h3>My top 5 movies</h3><p>The movies I can rewatch any time.</p></div>
         <ol class="picks">
           <li class="pick">
@@ -924,9 +993,9 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </div>
       <div class="proj">
         <div class="card-shot">
-          <button class="zoom" type="button" data-full="assets/odysseus-card-full.webp" data-caption="Odysseus trading card" aria-label="View the full-size Odysseus trading card">
+          <a class="zoom" href="#view-odysseus" aria-label="View the full-size Odysseus trading card">
             <img src="assets/odysseus-card.webp" width="820" height="1061" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with a sun, a bear and a knight. It lists core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy">
-          </button>
+          </a>
         </div>
         <div class="proj-copy">
           <p class="kind">Trading card design · Made in Canva</p>
@@ -942,7 +1011,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <li><b>Unbreakable Resolve:</b> faces challenges with determination and a willingness to learn.</li>
             <li><b>Adaptable Mind:</b> takes on new responsibilities and adjusts to unfamiliar situations.</li>
           </ul>
-          <div><button class="btn btn-ghost" type="button" data-full="assets/odysseus-card-full.webp" data-caption="Odysseus trading card">View the full card</button></div>
+          <div><a class="btn btn-ghost" href="#view-odysseus">View the full card</a></div>
         </div>
       </div>
       <div class="proj proj-alt">
@@ -955,27 +1024,27 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <li><b>The product:</b> Melta eau de parfum, made to spark ambition, aura and growth.</li>
             <li><b>The site:</b> Home, About and Blog pages, with ordering details in a fiery footer.</li>
           </ul>
-          <div><button class="btn btn-ghost" type="button" data-full="assets/projects/salamanders-fragrance.webp" data-caption="Salamanders Fragrance About page">View the About page</button></div>
+          <div><a class="btn btn-ghost" href="#view-salamanders">View the About page</a></div>
         </div>
         <div class="site-shot">
-          <button class="zoom" type="button" data-full="assets/projects/salamanders-fragrance.webp" data-caption="Salamanders Fragrance About page" aria-label="View the Salamanders Fragrance About page full size">
+          <a class="zoom" href="#view-salamanders" aria-label="View the Salamanders Fragrance About page full size">
             <img src="assets/projects/salamanders-fragrance.webp" width="1215" height="684" alt="Salamanders Fragrance About page: a large About Us heading and brand story beside a glass perfume bottle with mint and rosemary, above a flame-filled ordering footer." loading="lazy">
-          </button>
+          </a>
         </div>
       </div>
       <div class="proj">
         <div class="deck">
-          <button class="zoom deck-cover" type="button" data-full="assets/claret-talks/slide-1.webp" data-group="claret" data-caption="Claret Talks, slide 1 of 8" aria-label="View the slides, starting with slide 1 of 8">
+          <a class="zoom deck-cover" href="#slide-1" aria-label="View the slides, starting with slide 1 of 8">
             <img src="assets/claret-talks/slide-1.webp" width="1280" height="720" alt="Title slide: Addressing Leadership Abuse in an Ethical Workspace, Claret Talks 2024, by Guiam, Benjamin Matthew R., 11-St. Joseph Husband of Mary." loading="lazy">
-          </button>
+          </a>
           <ul class="deck-thumbs" aria-label="More slides">
-            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-2.webp" data-group="claret" data-caption="Claret Talks, slide 2 of 8" aria-label="View slide 2 of 8"><img src="assets/claret-talks/slide-2-thumb.webp" width="480" height="270" alt="Slide 2" loading="lazy"></button></li>
-            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-3.webp" data-group="claret" data-caption="Claret Talks, slide 3 of 8" aria-label="View slide 3 of 8"><img src="assets/claret-talks/slide-3-thumb.webp" width="480" height="270" alt="Slide 3" loading="lazy"></button></li>
-            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-4.webp" data-group="claret" data-caption="Claret Talks, slide 4 of 8" aria-label="View slide 4 of 8"><img src="assets/claret-talks/slide-4-thumb.webp" width="480" height="270" alt="Slide 4" loading="lazy"></button></li>
-            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-5.webp" data-group="claret" data-caption="Claret Talks, slide 5 of 8" aria-label="View slide 5 of 8"><img src="assets/claret-talks/slide-5-thumb.webp" width="480" height="270" alt="Slide 5" loading="lazy"></button></li>
-            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-6.webp" data-group="claret" data-caption="Claret Talks, slide 6 of 8" aria-label="View slide 6 of 8"><img src="assets/claret-talks/slide-6-thumb.webp" width="480" height="270" alt="Slide 6" loading="lazy"></button></li>
-            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-7.webp" data-group="claret" data-caption="Claret Talks, slide 7 of 8" aria-label="View slide 7 of 8"><img src="assets/claret-talks/slide-7-thumb.webp" width="480" height="270" alt="Slide 7" loading="lazy"></button></li>
-            <li><button class="zoom" type="button" data-full="assets/claret-talks/slide-8.webp" data-group="claret" data-caption="Claret Talks, slide 8 of 8" aria-label="View slide 8 of 8"><img src="assets/claret-talks/slide-8-thumb.webp" width="480" height="270" alt="Slide 8" loading="lazy"></button></li>
+            <li><a class="zoom" href="#slide-2" aria-label="View slide 2 of 8"><img src="assets/claret-talks/slide-2-thumb.webp" width="480" height="270" alt="Slide 2" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-3" aria-label="View slide 3 of 8"><img src="assets/claret-talks/slide-3-thumb.webp" width="480" height="270" alt="Slide 3" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-4" aria-label="View slide 4 of 8"><img src="assets/claret-talks/slide-4-thumb.webp" width="480" height="270" alt="Slide 4" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-5" aria-label="View slide 5 of 8"><img src="assets/claret-talks/slide-5-thumb.webp" width="480" height="270" alt="Slide 5" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-6" aria-label="View slide 6 of 8"><img src="assets/claret-talks/slide-6-thumb.webp" width="480" height="270" alt="Slide 6" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-7" aria-label="View slide 7 of 8"><img src="assets/claret-talks/slide-7-thumb.webp" width="480" height="270" alt="Slide 7" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-8" aria-label="View slide 8 of 8"><img src="assets/claret-talks/slide-8-thumb.webp" width="480" height="270" alt="Slide 8" loading="lazy"></a></li>
           </ul>
         </div>
         <div class="proj-copy">
@@ -987,7 +1056,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
             <li><b>The answer:</b> five traits of an effective leader: supportive, trustworthy, influential, accountable and confident.</li>
             <li><b>The deck:</b> 8 slides made in Canva, presented in Grade 11.</li>
           </ul>
-          <div><button class="btn btn-ghost" type="button" data-full="assets/claret-talks/slide-1.webp" data-group="claret" data-caption="Claret Talks, slide 1 of 8">Flip through the slides</button></div>
+          <div><a class="btn btn-ghost" href="#slide-1">Flip through the slides</a></div>
         </div>
       </div>
       <div class="proj proj-alt">
@@ -1039,110 +1108,104 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </div>
     </div>
   </section>
+  <div class="lb" id="view-odysseus" role="dialog" aria-label="Odysseus trading card">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/odysseus-card-full.webp" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with a sun, a bear and a knight. It lists core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy">
+      <figcaption>Odysseus trading card</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-salamanders" role="dialog" aria-label="Salamanders Fragrance About page">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/projects/salamanders-fragrance.webp" alt="Salamanders Fragrance About page: a large About Us heading and brand story beside a glass perfume bottle with mint and rosemary, above a flame-filled ordering footer." loading="lazy">
+      <figcaption>Salamanders Fragrance About page</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-1" role="dialog" aria-label="Claret Talks, slide 1 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-1.webp" alt="Title slide: Addressing Leadership Abuse in an Ethical Workspace, Claret Talks 2024, by Guiam, Benjamin Matthew R., 11-St. Joseph Husband of Mary." loading="lazy">
+      <figcaption>Claret Talks, slide 1 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-8" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-2" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-2" role="dialog" aria-label="Claret Talks, slide 2 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-2.webp" alt="Claret Talks slide 2 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 2 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-1" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-3" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-3" role="dialog" aria-label="Claret Talks, slide 3 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-3.webp" alt="Claret Talks slide 3 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 3 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-2" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-4" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-4" role="dialog" aria-label="Claret Talks, slide 4 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-4.webp" alt="Claret Talks slide 4 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 4 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-3" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-5" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-5" role="dialog" aria-label="Claret Talks, slide 5 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-5.webp" alt="Claret Talks slide 5 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 5 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-4" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-6" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-6" role="dialog" aria-label="Claret Talks, slide 6 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-6.webp" alt="Claret Talks slide 6 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 6 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-5" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-7" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-7" role="dialog" aria-label="Claret Talks, slide 7 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-7.webp" alt="Claret Talks slide 7 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 7 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-6" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-8" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-8" role="dialog" aria-label="Claret Talks, slide 8 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-8.webp" alt="Claret Talks slide 8 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 8 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-7" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-1" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
 </main>
 
-<dialog class="lightbox" id="lightbox" aria-label="Full-size image">
-  <form method="dialog"><button class="lb-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></form>
-  <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
-  <button class="lb-nav lb-prev" type="button" aria-label="Previous slide" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-  <button class="lb-nav lb-next" type="button" aria-label="Next slide" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-</dialog>
 
-<script>
-(function () {
-  var btn = document.querySelector('.menu-btn'), list = document.getElementById('nav-links');
-  if (!btn || !list) return;
-  function set(open) { list.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
-  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
-  list.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && list.classList.contains('open')) { set(false); btn.focus(); } });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.nav-inner')) set(false); });
-})();
-(function () {
-  var dlg = document.getElementById('lightbox');
-  var img = document.getElementById('lb-img');
-  var cap = document.getElementById('lb-cap');
-  if (!dlg || typeof dlg.showModal !== 'function') return;
-  var prev = dlg.querySelector('.lb-prev'), next = dlg.querySelector('.lb-next');
-  var group = [], idx = 0;
-  function render(b) {
-    var label = b.getAttribute('data-caption') || '';
-    img.src = b.getAttribute('data-full');
-    var inner = b.querySelector('img');
-    img.alt = inner ? inner.alt : label;
-    cap.textContent = label;
-  }
-  function step(d) { if (group.length < 2) return; idx = (idx + d + group.length) % group.length; render(group[idx]); }
-  document.querySelectorAll('[data-full]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var g = b.getAttribute('data-group');
-      group = [];
-      if (g) {
-        var seen = {};
-        document.querySelectorAll('[data-group="' + g + '"]').forEach(function (x) {
-          var f = x.getAttribute('data-full'); if (!seen[f]) { seen[f] = 1; group.push(x); }
-        });
-        idx = group.findIndex(function (x) { return x.getAttribute('data-full') === b.getAttribute('data-full'); });
-      }
-      prev.hidden = next.hidden = group.length < 2;
-      render(b);
-      dlg.showModal();
-    });
-  });
-  prev.addEventListener('click', function () { step(-1); });
-  next.addEventListener('click', function () { step(1); });
-  dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-})();
-(function () {
-  var vids = Array.prototype.slice.call(document.querySelectorAll('.moment video'));
-  if (!vids.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  vids.forEach(function (v) {
-    v.userPaused = reduce;
-    function toggle() { if (v.paused) { v.userPaused = false; v.play().catch(function () {}); } else { v.userPaused = true; v.pause(); } }
-    v.addEventListener('click', toggle);
-    v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
-  });
-  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.controls = true; }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      var v = en.target;
-      if (en.isIntersecting && !v.userPaused) { v.play().catch(function () { v.controls = true; }); }
-      else if (!en.isIntersecting) { v.pause(); }
-    });
-  }, { threshold: .4 });
-  vids.forEach(function (v) { io.observe(v); });
-})();
-(function () {
-  var root = document.documentElement;
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
-  var section = document.getElementById('favorites');
-  if (!tabs.length || !section) return;
-  root.classList.add('js');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(k) {
-    tabs.forEach(function (t) { var on = t.getAttribute('data-k') === k; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
-    panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-k') === k); });
-    try { history.replaceState(null, '', '#top-' + k); } catch (e) {}
-  }
-  function open(k) { show(k); section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
-  document.querySelectorAll('a.step[data-k]').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); open(a.getAttribute('data-k')); });
-  });
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(t.getAttribute('data-k')); });
-    t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.getAttribute('data-k'));
-    });
-  });
-  var m = /^#top-(drawing|games|comics|movies)$/.exec(location.hash);
-  if (m) { show(m[1]); section.scrollIntoView({ block: 'start' }); } else { show('games'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-})();
-</script>
 </body>
 </html>
