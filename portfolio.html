@@ -495,6 +495,11 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 }
 
 /* Portfolio pages */
+.others-lede { color: var(--ink-soft); font-size: var(--step-1); margin: -6px 0 clamp(24px, 4vw, 40px); max-width: 60ch; }
+.drawings .pick:first-child .cover { outline: none; }
+.drawings .pick h4 { font-size: 1.05rem; }
+.feature-img .zoom { display: block; height: auto; }
+
 #education .wrap { max-width: var(--max); }
 .feature-copy .reflect h3 { font-size: var(--step-1); }
 .cover-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
@@ -565,16 +570,8 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 .feature-copy { display: grid; gap: 16px; min-width: 0; }
 .tag-pill { justify-self: start; background: var(--sun); color: #2a0f16; border-radius: 999px; padding: 4px 14px; font-size: var(--step--1); font-weight: 600; }
 .feature-copy h3 { font-size: var(--step-3); }
-.others-head { margin: clamp(48px, 7vw, 80px) 0 18px; font-size: var(--step-2); }
-.others { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.other { display: grid; gap: 10px; align-content: start; min-width: 0; }
-.other .thumb { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 10px 24px rgba(91, 22, 38, .16); margin: 0; }
-.other .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.other .thumb.contain img { object-fit: contain; padding: 8px; }
-.other .thumb.fig { display: grid; place-items: center; background: #2a0f16; }
-.other .thumb.fig img { width: 72px; height: 72px; }
-.other h4 { margin: 0; font-size: var(--step-1); font-weight: 600; line-height: 1.25; }
-.other p { color: var(--ink-soft); font-size: .95rem; }
+.others-head { margin: clamp(56px, 8vw, 96px) 0 18px; font-size: var(--step-3); padding-top: clamp(32px, 5vw, 48px); border-top: 2px dashed var(--line); }
+#best-works .proj-copy h3 { font-size: var(--step-2); }
 
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .skill-col { background: var(--card); border-radius: var(--radius-big); padding: 24px; box-shadow: inset 0 0 0 2px var(--line); display: grid; gap: 12px; align-content: start; }
@@ -618,13 +615,12 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 @media (max-width: 900px) {
   .cover-grid, .two-col, .via-cols, .feature { grid-template-columns: 1fr; }
   .stage-notes { grid-template-columns: 1fr 1fr; }
-  .others { grid-template-columns: 1fr 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
   .grow-skills ul { grid-template-columns: 1fr; }
   .about-pic { max-width: 420px; }
 }
 @media (max-width: 560px) {
-  .stage-notes, .ach-sig, .others { grid-template-columns: 1fr; }
+  .stage-notes, .ach-sig { grid-template-columns: 1fr; }
   .toc ol { columns: 1; }
   .reflect { padding: 64px 20px 22px; }
   .reflect .sun-mark { top: 22px; left: 20px; }
@@ -966,7 +962,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </div>
       <div class="feature">
         <div class="feature-img">
-          <img src="assets/odysseus-card.webp" width="820" height="1061" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy">
+          <a class="zoom" href="#view-odysseus" aria-label="View the full-size Odysseus trading card"><img src="assets/odysseus-card.webp" width="820" height="1061" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy"></a>
         </div>
         <div class="feature-copy">
           <span class="tag-pill">IR001 project · Made in Canva</span>
@@ -981,29 +977,94 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
         </div>
       </div>
 
-      <h3 class="others-head">Other creative outputs</h3>
-      <div class="others">
-        <div class="other">
-          <figure class="thumb contain"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano." loading="lazy"></figure>
-          <h4>My drawings</h4>
-          <p>Characters I love, drawn by hand and colored. Drawing is how I relax and practice seeing detail.</p>
+      <h3 class="others-head">My best works from the past</h3>
+      <p class="others-lede">Projects from Grade 11 that led me to Gamification and Design. Select the slides or the screenshot to see them full size.</p>
+      <div class="proj">
+        <div class="deck">
+          <a class="zoom deck-cover" href="#slide-1" aria-label="View the slides, starting with slide 1 of 8">
+            <img src="assets/claret-talks/slide-1.webp" width="1280" height="720" alt="Title slide: Addressing Leadership Abuse in an Ethical Workspace, Claret Talks 2024, by Guiam, Benjamin Matthew R., 11-St. Joseph Husband of Mary." loading="lazy">
+          </a>
+          <ul class="deck-thumbs" aria-label="More slides">
+            <li><a class="zoom" href="#slide-2" aria-label="View slide 2 of 8"><img src="assets/claret-talks/slide-2-thumb.webp" width="480" height="270" alt="Slide 2" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-3" aria-label="View slide 3 of 8"><img src="assets/claret-talks/slide-3-thumb.webp" width="480" height="270" alt="Slide 3" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-4" aria-label="View slide 4 of 8"><img src="assets/claret-talks/slide-4-thumb.webp" width="480" height="270" alt="Slide 4" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-5" aria-label="View slide 5 of 8"><img src="assets/claret-talks/slide-5-thumb.webp" width="480" height="270" alt="Slide 5" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-6" aria-label="View slide 6 of 8"><img src="assets/claret-talks/slide-6-thumb.webp" width="480" height="270" alt="Slide 6" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-7" aria-label="View slide 7 of 8"><img src="assets/claret-talks/slide-7-thumb.webp" width="480" height="270" alt="Slide 7" loading="lazy"></a></li>
+            <li><a class="zoom" href="#slide-8" aria-label="View slide 8 of 8"><img src="assets/claret-talks/slide-8-thumb.webp" width="480" height="270" alt="Slide 8" loading="lazy"></a></li>
+          </ul>
         </div>
-        <div class="other">
-          <figure class="thumb"><img src="assets/claret-talks/slide-1-thumb.webp" alt="Claret Talks title slide: Addressing Leadership Abuse in an Ethical Workspace." loading="lazy"></figure>
-          <h4>Claret Talks 2024</h4>
-          <p>A talk on leadership abuse and what makes an effective leader, presented to an audience in Grade 11.</p>
-        </div>
-        <div class="other">
-          <figure class="thumb"><img src="assets/projects/salamanders-fragrance.webp" alt="Salamanders Fragrance About page." loading="lazy"></figure>
-          <h4>Salamanders Fragrance</h4>
-          <p>A Grade 11 brand website mixing fragrance with financial literacy.</p>
-        </div>
-        <div class="other">
-          <figure class="thumb fig"><img src="assets/tools/figma.webp" alt="" loading="lazy"></figure>
-          <h4>Grade 11 PETA app prototype</h4>
-          <p>A clickable app prototype I designed in Figma. <a href="https://www.figma.com/proto/FYo6rXgHQH0ZGJ7jyU75J6/GUIAM_PETA?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;t=0NVGB0z7V6TCeriv-1" target="_blank" rel="noopener">Open it in Figma</a>.</p>
+        <div class="proj-copy">
+          <p class="kind">Talk and slide deck · Claret Talks 2024</p>
+          <h3>Addressing Leadership Abuse in an Ethical Workspace</h3>
+          <p>Claret Talks is a school event where each student creates a topic that fits their strand and presents it to an audience. My talk looked at how leadership abuse hurts people at work, and what an effective leader does instead.</p>
+          <ul class="abilities" aria-label="Talk outline">
+            <li><b>The problem:</b> mental and emotional health issues, lower job satisfaction and higher turnover.</li>
+            <li><b>The answer:</b> five traits of an effective leader: supportive, trustworthy, influential, accountable and confident.</li>
+            <li><b>The deck:</b> 8 slides made in Canva, presented in Grade 11.</li>
+          </ul>
+          <div><a class="btn btn-ghost" href="#slide-1">Flip through the slides</a></div>
         </div>
       </div>
+      <div class="proj proj-alt">
+        <div class="proj-copy">
+          <p class="kind">Brand website design</p>
+          <h3>Salamanders Fragrance</h3>
+          <p>A website for a fragrance brand built on one idea: when financial literacy meets fragrance, confidence smells like success.</p>
+          <ul class="abilities" aria-label="Project details">
+            <li><b>The brand:</b> success has a scent. Just as every scent tells a story, every financial decision shapes your future.</li>
+            <li><b>The product:</b> Melta eau de parfum, made to spark ambition, aura and growth.</li>
+            <li><b>The site:</b> Home, About and Blog pages, with ordering details in a fiery footer.</li>
+          </ul>
+          <div><a class="btn btn-ghost" href="#view-salamanders">View the About page</a></div>
+        </div>
+        <div class="site-shot">
+          <a class="zoom" href="#view-salamanders" aria-label="View the Salamanders Fragrance About page full size">
+            <img src="assets/projects/salamanders-fragrance.webp" width="1215" height="684" alt="Salamanders Fragrance About page: a large About Us heading and brand story beside a glass perfume bottle with mint and rosemary, above a flame-filled ordering footer." loading="lazy">
+          </a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="phone-wrap">
+          <a class="phone" href="https://www.figma.com/proto/FYo6rXgHQH0ZGJ7jyU75J6/GUIAM_PETA?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;t=0NVGB0z7V6TCeriv-1" target="_blank" rel="noopener" aria-label="Open the Grade 11 PETA prototype in Figma">
+            <img src="assets/tools/figma.webp" width="96" height="96" alt="" loading="lazy">
+            <b>GUIAM_PETA</b>
+            <span>Tap to open the prototype</span>
+          </a>
+        </div>
+        <div class="proj-copy">
+          <p class="kind">App prototype · Figma</p>
+          <h3>Grade 11 PETA: app prototype</h3>
+          <p>An interactive app prototype I designed in Figma for a Grade 11 PETA (performance task). You can tap through its screens like a real app.</p>
+          <div><a class="btn btn-primary" href="https://www.figma.com/proto/FYo6rXgHQH0ZGJ7jyU75J6/GUIAM_PETA?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;t=0NVGB0z7V6TCeriv-1" target="_blank" rel="noopener">Open the prototype in Figma
+            <span class="knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+        </div>
+      </div>
+
+      <h3 class="others-head">Other creative outputs</h3>
+      <p class="others-lede">My drawings. Select one to see it full size.</p>
+      <ol class="picks drawings">
+          <li class="pick">
+            <figure class="cover paper"><a class="zoom" href="#view-drawing-1" aria-label="View Ahsoka Tano full size"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy"></a></figure>
+            <h4>Ahsoka Tano</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><a class="zoom" href="#view-drawing-2" aria-label="View Knight with a greatsword full size"><img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy"></a></figure>
+            <h4>Knight with a greatsword</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><a class="zoom" href="#view-drawing-3" aria-label="View Spider-Man sketches full size"><img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy"></a></figure>
+            <h4>Spider-Man sketches</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><a class="zoom" href="#view-drawing-4" aria-label="View Crouching masked giant full size"><img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy"></a></figure>
+            <h4>Crouching masked giant</h4>
+          </li>
+          <li class="pick">
+            <figure class="cover paper"><a class="zoom" href="#view-drawing-5" aria-label="View Warden drawing from For Honor full size"><img src="assets/drawings/drawing-5.webp" alt="Colored drawing of the Warden from For Honor in bronze plate armor, with a teal visor and glowing red eyes." loading="lazy"></a></figure>
+            <h4>Warden drawing from For Honor</h4>
+          </li>
+      </ol>
     </div>
   </section>
 
@@ -1259,6 +1320,142 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       </div>
     </div>
   </section>
+  <div class="lb" id="view-odysseus" role="dialog" aria-label="Odysseus trading card">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/odysseus-card-full.webp" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with a sun, a bear and a knight. It lists core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy">
+      <figcaption>Odysseus trading card</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-salamanders" role="dialog" aria-label="Salamanders Fragrance About page">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/projects/salamanders-fragrance.webp" alt="Salamanders Fragrance About page: a large About Us heading and brand story beside a glass perfume bottle with mint and rosemary, above a flame-filled ordering footer." loading="lazy">
+      <figcaption>Salamanders Fragrance About page</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-1" role="dialog" aria-label="Claret Talks, slide 1 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-1.webp" alt="Title slide: Addressing Leadership Abuse in an Ethical Workspace, Claret Talks 2024, by Guiam, Benjamin Matthew R., 11-St. Joseph Husband of Mary." loading="lazy">
+      <figcaption>Claret Talks, slide 1 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-8" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-2" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-2" role="dialog" aria-label="Claret Talks, slide 2 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-2.webp" alt="Claret Talks slide 2 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 2 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-1" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-3" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-3" role="dialog" aria-label="Claret Talks, slide 3 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-3.webp" alt="Claret Talks slide 3 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 3 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-2" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-4" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-4" role="dialog" aria-label="Claret Talks, slide 4 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-4.webp" alt="Claret Talks slide 4 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 4 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-3" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-5" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-5" role="dialog" aria-label="Claret Talks, slide 5 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-5.webp" alt="Claret Talks slide 5 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 5 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-4" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-6" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-6" role="dialog" aria-label="Claret Talks, slide 6 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-6.webp" alt="Claret Talks slide 6 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 6 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-5" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-7" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-7" role="dialog" aria-label="Claret Talks, slide 7 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-7.webp" alt="Claret Talks slide 7 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 7 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-6" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-8" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="slide-8" role="dialog" aria-label="Claret Talks, slide 8 of 8">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/claret-talks/slide-8.webp" alt="Claret Talks slide 8 of 8" loading="lazy">
+      <figcaption>Claret Talks, slide 8 of 8</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="lb-nav lb-prev" href="#slide-7" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="lb-nav lb-next" href="#slide-1" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-1" role="dialog" aria-label="Ahsoka Tano">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano from Star Wars." loading="lazy">
+      <figcaption>Ahsoka Tano</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-2" role="dialog" aria-label="Knight with a greatsword">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-2.webp" alt="Pencil drawing of an armored knight standing with a tall, ornate greatsword." loading="lazy">
+      <figcaption>Knight with a greatsword</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-3" role="dialog" aria-label="Spider-Man sketches">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-3.webp" alt="Pencil sketches of Spider-Man&#x27;s masked face, a hooded Spider-Woman and a small cartoon face." loading="lazy">
+      <figcaption>Spider-Man sketches</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-4" role="dialog" aria-label="Crouching masked giant">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-4.webp" alt="Pencil drawing of a huge muscular figure crouching on one knee, wearing a mask with red markings." loading="lazy">
+      <figcaption>Crouching masked giant</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
+  <div class="lb" id="view-drawing-5" role="dialog" aria-label="Warden drawing from For Honor">
+    <a class="lb-backdrop" href="#close" tabindex="-1" aria-hidden="true"></a>
+    <figure class="lb-body">
+      <img src="assets/drawings/drawing-5.webp" alt="Colored drawing of the Warden from For Honor in bronze plate armor, with a teal visor and glowing red eyes." loading="lazy">
+      <figcaption>Warden drawing from For Honor</figcaption>
+      <a class="lb-close" href="#close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </figure>
+  </div>
 </main>
 
 <footer class="pf-foot">
