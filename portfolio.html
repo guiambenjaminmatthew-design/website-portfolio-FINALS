@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benjamin's Digital Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Digital portfolio of Benjamin Matthew R. Guiam for IR001 Self-Development at CIIT: personal portfolio and competence portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Shared with index.html. Layout: a golden-hour sky cover, two parts introduced by wine-red bands, reflection notes beside each section, and a wine-red night footer. */
+:root {
+  --sun: #f2d830;
+  --coral: #dc7562;
+  --flame: #fa383f;
+  --flame-deep: #c41e2a;
+  --glyph-filter: none;
+  --wine: #5b1626;
+  --ink: #2a0f16;
+  --ink-soft: #6b3a42;
+  --paper: #fff4ee;
+  --card: #ffffff;
+  --line: #f1d3c8;
+  --sky-top: #f7a48e;
+  --sky-mid: #ffcf9e;
+  --on-wine: #fff4ee;
+  --wine-soft: #f3c9be;
+  --display: "Young Serif", "Georgia", "Times New Roman", serif;
+  --body: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.4rem);
+  --radius-big: 28px;
+  --radius: 18px;
+  --max: 1160px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #fdeee6; --ink-soft: #e6bfb5; --paper: #1d0a10; --card: #2a1118; --line: #4a222b;
+    --sky-top: #6b2230; --sky-mid: #3a1420;
+    --wine: #3d0e19; --on-wine: #fff4ee; --wine-soft: #f3c9be; --glyph-filter: invert(1); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #fdeee6; --ink-soft: #e6bfb5; --paper: #1d0a10; --card: #2a1118; --line: #4a222b;
+  --sky-top: #6b2230; --sky-mid: #3a1420;
+  --wine: #3d0e19; --on-wine: #fff4ee; --wine-soft: #f3c9be; --glyph-filter: invert(1); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: var(--step-0); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+main { overflow-x: clip; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--sun); color: #2a0f16; padding: 8px 14px; border-radius: 999px; z-index: 100; }
+.skip:focus { left: 16px; }
+
+.wrap {
+  max-width: var(--max); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: clamp(56px, 8vw, 104px); }
+.section-head { display: grid; gap: 14px; max-width: 640px; margin-bottom: clamp(28px, 4vw, 48px); }
+.section-head h2 { font-size: var(--step-3); }
+.section-head p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 6px 8px 6px 22px; border-radius: 999px; font-weight: 600; text-decoration: none;
+  font-size: var(--step-0); transition: transform .15s ease, background-color .15s ease;
+  cursor: pointer; border: 0; font-family: inherit;
+}
+.btn .knob { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.btn-primary { background: var(--sun); color: #2a0f16; }
+.btn-primary .knob { background: #2a0f16; color: var(--sun); }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); padding-right: 22px; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 12px; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%;
+  background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(12px);
+  border-radius: 999px; padding: 8px 8px 8px 10px; box-shadow: 0 6px 24px rgba(91, 22, 38, .12);
+}
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+.mark svg { width: 40px; height: 40px; flex: none; }
+.mark span { font-family: var(--display); font-size: 1.05rem; white-space: nowrap; }
+.nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { display: block; padding: 8px 9px; border-radius: 999px; text-decoration: none; font-size: var(--step--1); font-weight: 500; }
+.nav ul a:hover { background: color-mix(in srgb, var(--sun) 45%, transparent); }
+.nav .btn { min-height: 44px; padding: 4px 18px; font-size: var(--step--1); }
+.menu-btn, .mobile-menu { display: none; }
+.mobile-menu { position: fixed; inset: 0; z-index: 30; }
+.menu-backdrop { position: absolute; inset: 0; }
+.menu-panel {
+  position: absolute; top: calc(env(safe-area-inset-top, 0px) + 80px);
+  left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+  padding: 10px; border-radius: 24px; background: var(--paper); box-shadow: 0 16px 40px rgba(91, 22, 38, .22);
+}
+.menu-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.menu-panel a { display: block; padding: 12px 16px; border-radius: 999px; text-decoration: none; font-weight: 500; }
+.menu-panel a:hover { background: color-mix(in srgb, var(--sun) 45%, transparent); }
+.nav ul a { white-space: nowrap; }
+@media (max-width: 1199px) {
+  .nav ul { display: none; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; margin-left: auto;
+    border: 0; border-radius: 999px; background: transparent; text-decoration: none; color: var(--ink); font: 600 var(--step--1) var(--body); cursor: pointer;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  .menu-btn svg { width: 20px; height: 20px; }
+  .menu-close, body:has(#menu:target) .menu-open { display: none; }
+  body:has(#menu:target) .menu-close { display: inline-flex; }
+  .mobile-menu:target { display: block; }
+}
+@media (max-width: 600px) { .mark span { display: none; } }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--paper) 100%);
+  margin-top: calc(-1 * (env(safe-area-inset-top, 0px) + 80px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
+  padding-bottom: 40px;
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 64px); align-items: end; }
+.hero-copy { display: grid; gap: 22px; padding-bottom: 32px; min-width: 0; }
+.hero-kicker { font-weight: 600; color: var(--ink-soft); font-size: var(--step-0); }
+.hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.hero h1 .name-line { display: block; }
+.hero-lede { font-size: var(--step-1); max-width: 34ch; line-height: 1.5; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.doorway { position: relative; justify-self: center; width: min(100%, 420px); }
+.doorway .sun {
+  position: absolute; width: 58%; aspect-ratio: 1; border-radius: 50%; left: -16%; top: -6%;
+  background: radial-gradient(circle, #fff6b8 0%, var(--sun) 45%, rgba(242, 216, 48, 0) 70%);
+  animation: rise 1.4s cubic-bezier(.2, .8, .2, 1) both;
+}
+.doorway .frame {
+  position: relative; border-radius: 999px 999px 26px 26px; overflow: hidden; aspect-ratio: 3 / 4.2;
+  border: 10px solid var(--paper); box-shadow: 0 24px 60px rgba(91, 22, 38, .28); background: var(--wine);
+}
+.doorway .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+@keyframes rise { from { transform: translateY(40%); opacity: .3; } to { transform: none; opacity: 1; } }
+
+.facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 40px;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.fact { padding: 18px 18px 4px 0; display: grid; gap: 4px; }
+.fact b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); line-height: 1.1; }
+.fact span { color: var(--ink-soft); font-size: var(--step--1); }
+
+/* Hobby staircase */
+.stairs { padding-block: 24px 8px; }
+.stairs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.step {
+  border-radius: var(--radius); padding: 18px; display: grid; gap: 28px; align-content: space-between;
+  color: #2a0f16; min-height: 150px;
+}
+.step svg { width: 34px; height: 34px; }
+.step b { font-weight: 600; font-size: var(--step-0); line-height: 1.3; }
+.step:nth-child(1) { background: var(--sun); min-height: 150px; }
+.step:nth-child(2) { background: var(--coral); min-height: 190px; }
+.step:nth-child(3) { background: var(--flame-deep); color: #ffffff; min-height: 230px; }
+.step:nth-child(4) { background: var(--wine); color: var(--on-wine); min-height: 270px; }
+.stairs-caption { margin-top: 14px; color: var(--ink-soft); font-size: var(--step--1); }
+a.step { text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+a.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(91, 22, 38, .22); }
+.step-label { display: grid; gap: 6px; }
+.step .go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--step--1); font-weight: 600; opacity: .85; }
+.step .go svg { width: 16px; height: 16px; }
+
+/* Top 5 favorites */
+.favs { --tint: color-mix(in srgb, var(--sky-mid) 30%, var(--paper)); background: linear-gradient(180deg, var(--paper), var(--tint) 140px, var(--tint) calc(100% - 140px), var(--paper)); scroll-margin-top: 84px; }
+.favs .wrap, #education .wrap { max-width: 1240px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.tab {
+  min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 600 1.1rem var(--body); min-height: 48px; padding-inline: 20px; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line);
+}
+.tab[data-k="games"] { --tc: var(--sun); --tc-ink: #2a0f16; }
+.tab[data-k="drawing"] { --tc: var(--coral); --tc-ink: #2a0f16; }
+.tab[data-k="comics"] { --tc: var(--flame-deep); --tc-ink: #ffffff; }
+.tab[data-k="movies"] { --tc: var(--wine); --tc-ink: var(--on-wine); }
+.tab { display: inline-flex; align-items: center; text-decoration: none; }
+.favs:has(#top-games:target, #show-games:target, #panel-games :target) .tab[data-k="games"],
+.favs:has(#top-drawing:target, #show-drawing:target, #panel-drawing :target) .tab[data-k="drawing"],
+.favs:has(#top-comics:target, #show-comics:target, #panel-comics :target) .tab[data-k="comics"],
+.favs:has(#top-movies:target, #show-movies:target, #panel-movies :target) .tab[data-k="movies"],
+.favs:not(:has(:target)) .tab[data-k="games"] { background: var(--tc); color: var(--tc-ink); box-shadow: none; }
+.markers { position: relative; height: 0; }
+.jump { position: absolute; top: 0; scroll-margin-top: 96px; }
+.marker { display: none; }
+.panel { display: none; }
+.favs:has(#top-games:target, #show-games:target, #panel-games :target) #panel-games,
+.favs:has(#top-drawing:target, #show-drawing:target, #panel-drawing :target) #panel-drawing,
+.favs:has(#top-comics:target, #show-comics:target, #panel-comics :target) #panel-comics,
+.favs:has(#top-movies:target, #show-movies:target, #panel-movies :target) #panel-movies,
+.favs:not(:has(:target)) #panel-games { display: block; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; margin-bottom: 22px; }
+.panel-head h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 1.95rem); }
+.panel-head p { font-size: 1.1rem; }
+.panel-head p { color: var(--ink-soft); }
+.picks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.pick { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.cover {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; margin: 0;
+  background: var(--wine); box-shadow: 0 10px 24px rgba(91, 22, 38, .18);
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.pick:first-child .cover { outline: 4px solid var(--sun); outline-offset: 3px; }
+.rank {
+  position: absolute; left: 11px; top: 11px; z-index: 1; min-width: 42px; height: 42px; padding: 0 11px; border-radius: 999px;
+  display: grid; place-items: center; font: 400 1.2rem var(--display); background: var(--sun); color: #2a0f16;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.pick h4 { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.pick p { color: var(--ink-soft); font-size: .95rem; }
+.cover.ph { display: grid; align-content: end; padding: 16px; background: linear-gradient(160deg, var(--ph1), var(--ph2)); color: var(--ph-ink); }
+.cover.ph b { position: relative; font-family: var(--display); font-weight: 400; font-size: clamp(1.15rem, .9rem + .8vw, 1.5rem); line-height: 1.15; }
+.cover.ph::after {
+  content: attr(data-n); position: absolute; right: -4px; top: -26px; font: 400 9rem/1 var(--display); opacity: .16; pointer-events: none;
+}
+.panel[data-k="comics"] .cover.ph { --ph1: var(--flame-deep); --ph2: var(--wine); --ph-ink: #ffffff; }
+.panel[data-k="movies"] .cover.ph { --ph1: var(--wine); --ph2: #2a0f16; --ph-ink: #fff4ee; }
+.cover.paper { background: #ffffff; aspect-ratio: 4 / 5; }
+.cover.paper img { object-fit: contain; padding: 10px; }
+.zoom { display: block; width: 100%; height: 100%; cursor: zoom-in; border-radius: inherit; }
+.lb { display: none; position: fixed; inset: 0; z-index: 100; place-items: center; padding: 64px 16px 24px; }
+.lb:target { display: grid; }
+html:has(.lb:target) { overflow: hidden; }
+.lb-backdrop { position: absolute; inset: 0; background: rgba(20, 5, 10, .86); cursor: zoom-out; }
+.lb-body { position: relative; margin: 0; display: grid; gap: 12px; justify-items: center; max-width: min(92vw, 900px); }
+.lb-body img { max-width: 100%; max-height: 78vh; width: auto; height: auto; border-radius: 12px; background: #ffffff; }
+.lb-body figcaption { color: #fff4ee; font-weight: 600; text-align: center; }
+.lb-close {
+  position: absolute; top: -16px; right: -16px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; text-decoration: none;
+  display: grid; place-items: center; background: var(--sun); color: #2a0f16; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.lb-nav {
+  position: absolute; top: calc(50% - 40px); width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; text-decoration: none;
+  display: grid; place-items: center; background: #fff4ee; color: #2a0f16; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.lb-prev { left: -24px; }
+.lb-next { right: -24px; }
+@media (max-width: 560px) { .lb-close { top: -52px; right: 0; } .lb-prev { left: 4px; } .lb-next { right: 4px; } }
+.moments-head { margin: 40px 0 16px; font-size: var(--step-1); font-family: var(--display); font-weight: 400; }
+.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.moment {
+  margin: 0; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; align-content: center;
+  gap: 8px; padding: 16px; text-align: center; color: #fff4ee; border: 2px dashed rgba(255, 244, 238, .3);
+  background: radial-gradient(circle at 30% 20%, rgba(242, 216, 48, .25), transparent 55%), #5b1626;
+}
+.moment svg { width: 40px; height: 40px; color: var(--sun); }
+.moment span { font-size: var(--step--1); color: #f3c9be; }
+.moment.clip { position: relative; display: block; padding: 0; border: 0; background: #2a0f16; box-shadow: 0 10px 24px rgba(91, 22, 38, .2); }
+.moment video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.moment.clip figcaption {
+  position: absolute; left: 10px; bottom: 10px; right: 10px; justify-self: start; width: fit-content; max-width: calc(100% - 20px);
+  background: rgba(42, 15, 22, .82); color: #fff4ee; padding: 4px 12px; border-radius: 999px; font-size: var(--step--1); font-weight: 600;
+}
+@media (max-width: 760px) { .moments { grid-template-columns: 1fr; } }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.about-photo { position: relative; border-radius: var(--radius-big); overflow: hidden; aspect-ratio: 4 / 5; background: var(--wine); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 30%; }
+.about-photo blockquote {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 16px 18px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px);
+  border-radius: var(--radius); font-family: var(--display); font-size: var(--step-1); line-height: 1.3;
+}
+.about-copy { display: grid; gap: 20px; min-width: 0; }
+.about-copy h2 { font-size: var(--step-3); }
+.about-copy p { font-size: var(--step-1); line-height: 1.55; max-width: 56ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
+.chips li { padding: 6px 14px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-size: var(--step--1); font-weight: 500; }
+
+/* Education timeline */
+.edu { background: linear-gradient(180deg, var(--paper), var(--card) 140px, var(--card) calc(100% - 140px), var(--paper)); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 46px; right: 46px; top: 45px; height: 3px;
+  background: linear-gradient(90deg, var(--sun), var(--coral), var(--flame), var(--wine));
+  border-radius: 3px;
+}
+.stop { position: relative; display: grid; gap: 10px; align-content: start; padding-top: 114px; min-width: 0; }
+.stop-logo {
+  position: absolute; top: 0; left: 0; width: 92px; height: 92px; padding: 4px; border-radius: 50%; object-fit: contain;
+  background: #ffffff; box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--dot, var(--sun));
+}
+.stop:nth-child(2) { --dot: var(--coral); }
+.stop:nth-child(3) { --dot: var(--flame); }
+.stop:nth-child(4) { --dot: var(--wine); }
+.stop .when { font-weight: 600; font-size: .95rem; color: var(--ink-soft); }
+.stop h3 { font-size: clamp(1.25rem, 1.05rem + .6vw, 1.5rem); line-height: 1.2; }
+.stop p { color: var(--ink-soft); font-size: .95rem; }
+.stop .badge { justify-self: start; margin-top: 4px; background: var(--sun); color: #2a0f16; border-radius: 999px; padding: 4px 13px; font-size: .95rem; font-weight: 600; }
+
+/* Strengths */
+.str-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.str { border-radius: var(--radius-big); padding: 22px; display: grid; gap: 10px; align-content: start; color: #2a0f16; min-width: 0; }
+.str-sun { width: 40px; height: 40px; }
+.str h3 { font-size: var(--step-2); }
+.str p { font-size: var(--step-0); line-height: 1.5; }
+.str:nth-child(1) { grid-column: span 3; background: var(--sun); }
+.str:nth-child(2) { grid-column: span 3; background: var(--coral); }
+.str:nth-child(3) { grid-column: span 2; background: var(--flame-deep); color: #ffffff; }
+.str:nth-child(4) { grid-column: span 2; background: var(--wine); color: var(--on-wine); }
+.str:nth-child(5) { grid-column: span 2; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+
+.growing { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 56px); }
+.growing-head { display: grid; gap: 12px; align-content: start; }
+.growing-head h3 { font-size: var(--step-2); }
+.growing-head p { color: var(--ink-soft); }
+.grow-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.grow-list li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 0; border-top: 1.5px dashed var(--line); }
+.grow-list li:last-child { border-bottom: 1.5px dashed var(--line); }
+.grow-list .r { font-family: var(--display); font-size: var(--step-2); color: var(--coral); line-height: 1; }
+.grow-list h4 { margin: 0 0 4px; font-size: var(--step-1); font-weight: 600; }
+.grow-list h4 small { font-weight: 500; color: var(--ink-soft); font-size: var(--step--1); margin-left: 6px; }
+.grow-list p { color: var(--ink-soft); }
+.source { margin-top: 18px; font-size: var(--step--1); color: var(--ink-soft); }
+
+/* Values */
+.values { background: linear-gradient(180deg, var(--paper), color-mix(in srgb, var(--sky-mid) 55%, var(--paper)) 60%, var(--paper)); }
+.val-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.val {
+  display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 24px; align-items: center;
+  background: var(--card); border-radius: var(--radius-big); padding: 22px 26px;
+}
+.val h3 { font-size: var(--step-3); display: flex; align-items: center; gap: 14px; }
+.val h3 i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--c, var(--sun)); }
+.val:nth-child(2) { --c: var(--coral); }
+.val:nth-child(3) { --c: var(--flame); }
+.val:nth-child(4) { --c: var(--wine); }
+.val:nth-child(5) { --c: var(--sun); }
+.val p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); }
+
+/* Vision & mission */
+.vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.vm { border-radius: var(--radius-big); padding: clamp(28px, 4vw, 48px); display: grid; gap: 20px; align-content: space-between; min-height: 340px; position: relative; overflow: hidden; }
+.vm .label { font-weight: 600; font-size: var(--step-0); }
+.vm blockquote { margin: 0; font-family: var(--display); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.25; position: relative; }
+.vm-vision { background: linear-gradient(160deg, var(--sky-top), var(--sky-mid)); color: var(--ink); }
+.vm-vision::after {
+  content: ""; position: absolute; width: 220px; aspect-ratio: 1; border-radius: 50%; right: -60px; top: -60px;
+  background: radial-gradient(circle, #fff6b8 0%, var(--sun) 45%, rgba(242, 216, 48, 0) 70%);
+}
+.vm-mission { background: var(--wine); color: var(--on-wine); }
+.vm-mission .label { color: var(--sun); }
+
+/* Achievements */
+.ach-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ach { background: var(--card); border-radius: var(--radius-big); padding: 24px; display: grid; gap: 12px; align-content: start; box-shadow: inset 0 0 0 2px var(--line); }
+.ach .medal { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: #2a0f16; }
+.ach .medal svg { width: 28px; height: 28px; }
+.ach .when { font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); }
+.ach h3 { font-size: var(--step-2); }
+.ach p { color: var(--ink-soft); font-size: var(--step--1); }
+.ach.big { background: var(--flame-deep); box-shadow: none; color: #ffffff; }
+.ach.big .when, .ach.big p { color: #ffffff; }
+.ach.big .medal { background: #2a0f16; color: var(--sun); }
+
+/* Skills */
+.tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tool { display: grid; justify-items: center; gap: 16px; padding: 28px 20px 22px; border-radius: var(--radius-big); background: var(--card); box-shadow: inset 0 0 0 2px var(--line); min-width: 0; }
+.tool img { width: min(100%, 150px); height: auto; aspect-ratio: 1; object-fit: contain; }
+.tool img[src*="capcut"] { filter: var(--glyph-filter); }
+.tool h3 { font-size: var(--step-1); line-height: 1.2; text-align: center; }
+@media (max-width: 900px) { .tools { grid-template-columns: 1fr 1fr; } }
+
+/* Projects */
+.proj { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.card-shot { position: relative; justify-self: center; width: min(88%, 400px); }
+.card-shot img { border-radius: 16px; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(-3deg); transition: transform .3s ease; }
+.card-shot .zoom:hover img { transform: rotate(0deg) scale(1.02); }
+.proj-alt { grid-template-columns: 1fr 1.1fr; }
+.proj + .proj { margin-top: clamp(64px, 9vw, 120px); }
+.site-shot { min-width: 0; }
+.site-shot img { border-radius: 14px; box-shadow: 0 30px 60px rgba(91, 22, 38, .3); transform: rotate(2deg); transition: transform .3s ease; }
+.site-shot .zoom:hover img { transform: rotate(0deg) scale(1.02); }
+.proj-copy { display: grid; gap: 18px; min-width: 0; }
+.proj-copy .kind { font-weight: 600; color: var(--ink-soft); }
+.proj-copy h3 { font-size: var(--step-3); }
+.proj-copy > p { font-size: var(--step-1); line-height: 1.5; }
+.attrs { display: grid; gap: 8px; max-width: 360px; }
+.attr { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-bottom: 8px; border-bottom: 1.5px dashed var(--line); }
+.stars { display: flex; gap: 3px; }
+.stars svg { width: 18px; height: 18px; }
+.stars .on { fill: var(--sun); stroke: #b89a00; }
+.stars .off { fill: none; stroke: var(--ink-soft); }
+.abilities { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.abilities li { padding-left: 18px; position: relative; }
+.abilities li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--flame); }
+.deck { display: grid; gap: 10px; min-width: 0; }
+.deck img { border-radius: 12px; }
+.deck-cover img { box-shadow: 0 24px 50px rgba(91, 22, 38, .28); }
+.deck-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.deck-thumbs img { border-radius: 6px; box-shadow: 0 0 0 1.5px var(--line); }
+.deck-thumbs .zoom:hover img, .deck-cover:hover img, .zoom:focus-visible img { outline: 3px solid var(--sun); outline-offset: 1px; }
+.phone-wrap { display: grid; place-items: center; }
+.phone {
+  width: min(100%, 220px); aspect-ratio: 9 / 16; border-radius: 34px; padding: 24px; text-decoration: none;
+  display: grid; place-items: center; align-content: center; gap: 14px; text-align: center; color: #fff4ee;
+  background: radial-gradient(circle at 50% 30%, rgba(242, 216, 48, .28), transparent 60%), #2a0f16;
+  border: 10px solid #3d1a22; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(3deg); transition: transform .3s ease;
+}
+.phone:hover { transform: rotate(0deg) scale(1.02); }
+.phone img { width: 72px; height: 72px; }
+.phone b { font-family: var(--display); font-weight: 400; font-size: var(--step-1); }
+.phone span { font-size: var(--step--1); color: #f3c9be; }
+.soon {
+  margin-top: clamp(32px, 5vw, 56px); border-radius: var(--radius-big); border: 2px dashed var(--line);
+  padding: 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+}
+.soon b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); }
+.soon p { color: var(--ink-soft); max-width: 52ch; }
+
+/* Contact */
+.contact { background: linear-gradient(180deg, var(--paper), color-mix(in srgb, var(--coral) 45%, var(--paper)) 60px, color-mix(in srgb, var(--wine) 60%, var(--coral)) 130px, var(--wine) 200px); color: var(--on-wine); position: relative; overflow: hidden; padding-top: clamp(150px, 16vw, 200px); padding-bottom: 32px; }
+.contact::before {
+  content: ""; position: absolute; width: 520px; aspect-ratio: 1; border-radius: 50%; right: -160px; bottom: -280px;
+  background: radial-gradient(circle, rgba(242, 216, 48, .55) 0%, rgba(250, 56, 63, .35) 40%, rgba(91, 22, 38, 0) 70%);
+}
+.contact .wrap { position: relative; }
+.contact h2 { font-size: var(--step-4); }
+.contact .lede { font-size: var(--step-1); color: var(--wine-soft); max-width: 46ch; margin-top: 16px; }
+.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 40px; max-width: 760px; }
+.link-card {
+  display: grid; gap: 6px; padding: 20px; border-radius: var(--radius); text-decoration: none;
+  background: rgba(255, 244, 238, .08); box-shadow: inset 0 0 0 1.5px rgba(255, 244, 238, .18); min-width: 0;
+}
+a.link-card:hover { background: rgba(255, 244, 238, .14); }
+.link-card .ic { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--sun); }
+.link-card svg { width: 26px; height: 26px; }
+.link-card span { color: var(--wine-soft); font-size: var(--step--1); }
+.link-card b { font-size: var(--step-1); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.foot { margin-top: 64px; padding-top: 20px; border-top: 1.5px solid rgba(255, 244, 238, .18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--wine-soft); font-size: var(--step--1); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .proj, .growing, .vm-grid { grid-template-columns: 1fr; }
+  .hero-copy { padding-bottom: 0; }
+  .doorway { width: min(100%, 340px); }
+  .timeline { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .timeline::before { display: none; }
+  .str-grid { grid-template-columns: 1fr 1fr; }
+  .str:nth-child(n) { grid-column: span 1; }
+  .str:nth-child(5) { grid-column: span 2; }
+  .ach-grid, .links { grid-template-columns: 1fr 1fr; }
+  .val { grid-template-columns: 1fr; gap: 8px; }
+  .about-photo { max-width: 440px; }
+  .proj-alt .site-shot, .proj-alt .phone-wrap { order: -1; }
+  .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .facts { grid-template-columns: 1fr; }
+  .stairs-row { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(n) { min-height: 130px; }
+  .timeline, .str-grid, .ach-grid, .links { grid-template-columns: 1fr; }
+  .str:nth-child(5) { grid-column: span 1; }
+  .vm { min-height: 0; }
+  .picks { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pick:first-child { grid-column: span 2; }
+  .pick:first-child .cover { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Portfolio pages */
+#education .wrap { max-width: var(--max); }
+.feature-copy .reflect h3 { font-size: var(--step-1); }
+.nav .pf-nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.pf-nav-links a { display: block; padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: var(--step--1); font-weight: 500; white-space: nowrap; }
+.pf-nav-links a:hover { background: color-mix(in srgb, var(--sun) 45%, transparent); }
+@media (max-width: 600px) { .pf-nav-links a { padding: 8px 8px; } }
+
+.cover-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.cover-copy { display: grid; gap: 20px; min-width: 0; }
+.cover-kicker { font-weight: 600; color: var(--ink-soft); }
+.pf-cover h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.cover-lede { font-size: var(--step-1); max-width: 40ch; line-height: 1.5; }
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.toc-part { background: color-mix(in srgb, var(--paper) 80%, transparent); border-radius: var(--radius-big); padding: 20px 22px; display: grid; gap: 10px; align-content: start; }
+.toc-part h2 { font-size: var(--step-1); }
+.toc-part h2 a { text-decoration: none; }
+.toc-part ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: var(--step--1); }
+.toc-part li::marker { color: var(--ink-soft); font-weight: 600; }
+.toc-part ol a { text-decoration: none; }
+.toc-part ol a:hover { text-decoration: underline; }
+
+.part-band { background: var(--wine); color: var(--on-wine); padding-block: clamp(48px, 7vw, 88px); position: relative; overflow: hidden; scroll-margin-top: 70px; }
+.part-band::after {
+  content: ""; position: absolute; width: 360px; aspect-ratio: 1; border-radius: 50%; right: -120px; top: -140px;
+  background: radial-gradient(circle, rgba(242, 216, 48, .45) 0%, rgba(250, 56, 63, .25) 40%, rgba(91, 22, 38, 0) 70%);
+}
+.part-band .wrap { position: relative; display: grid; gap: 14px; }
+.part-band .part-no { color: var(--sun); font-weight: 600; }
+.part-band h2 { font-size: var(--step-4); }
+.part-band p { font-size: var(--step-1); color: var(--wine-soft); max-width: 60ch; }
+
+.pf-section { scroll-margin-top: 80px; }
+.pf-head { display: grid; gap: 10px; max-width: 720px; margin-bottom: clamp(26px, 4vw, 44px); }
+.pf-head .no { font-weight: 600; color: var(--ink-soft); }
+.pf-head h2 { font-size: var(--step-3); }
+.pf-head p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
+.prose { display: grid; gap: 16px; max-width: 68ch; font-size: 1.075rem; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.two-col > * { min-width: 0; }
+
+.reflect {
+  margin-top: clamp(28px, 4vw, 40px); max-width: 820px; border-radius: var(--radius-big); padding: 24px 26px 24px 70px; position: relative;
+  background: color-mix(in srgb, var(--sun) 16%, var(--card)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sun) 45%, var(--line));
+}
+.reflect .sun-mark { position: absolute; left: 22px; top: 24px; width: 30px; height: 30px; color: #b89a00; }
+.reflect h3 { font-size: var(--step-1); margin-bottom: 8px; }
+.reflect p + p { margin-top: 12px; }
+.reflect p { line-height: 1.65; }
+
+.story { border-radius: var(--radius-big); padding: clamp(24px, 4vw, 36px); background: var(--card); box-shadow: inset 0 0 0 2px var(--line); display: grid; gap: 14px; }
+.story h3 { font-size: var(--step-2); }
+.story .lesson { font-family: var(--display); font-size: var(--step-1); line-height: 1.35; color: var(--wine); }
+
+.about-pic { border-radius: var(--radius-big); overflow: hidden; aspect-ratio: 4 / 5; background: var(--wine); margin: 0; }
+.about-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 30%; }
+
+.stage-notes { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.stage-notes li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 3px solid var(--dot, var(--sun)); }
+.stage-notes li:nth-child(2) { --dot: var(--coral); }
+.stage-notes li:nth-child(3) { --dot: var(--flame); }
+.stage-notes li:nth-child(4) { --dot: var(--wine); }
+.stage-notes b { font-family: var(--display); font-weight: 400; font-size: var(--step-1); line-height: 1.2; }
+.stage-notes p { color: var(--ink-soft); font-size: .95rem; }
+
+.via-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+.via-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.via-list li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 14px 16px; border-radius: var(--radius); background: var(--card); box-shadow: inset 0 0 0 2px var(--line); }
+.via-list .r { font-family: var(--display); font-size: var(--step-2); line-height: 1; color: var(--wine); }
+.via-list.low .r { color: var(--coral); }
+.via-list h4 { margin: 0 0 2px; font-size: var(--step-1); font-weight: 600; }
+.via-list h4 small { font-weight: 500; color: var(--ink-soft); font-size: var(--step--1); margin-left: 6px; }
+.via-list p { color: var(--ink-soft); font-size: .95rem; }
+.col-title { font-size: var(--step-1); margin-bottom: 12px; }
+
+.ach-sig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ach-sig article { background: var(--card); border-radius: var(--radius-big); padding: 22px; box-shadow: inset 0 0 0 2px var(--line); display: grid; gap: 8px; align-content: start; }
+.ach-sig .when { font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); }
+.ach-sig h3 { font-size: var(--step-2); }
+.ach-sig p { color: var(--ink-soft); }
+.ach-sig .why { color: var(--ink); }
+
+.feature { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.feature-img img { border-radius: 16px; box-shadow: 0 30px 60px rgba(91, 22, 38, .35); transform: rotate(-3deg); width: min(100%, 380px); margin-inline: auto; }
+.feature-copy { display: grid; gap: 16px; min-width: 0; }
+.tag-pill { justify-self: start; background: var(--sun); color: #2a0f16; border-radius: 999px; padding: 4px 14px; font-size: var(--step--1); font-weight: 600; }
+.feature-copy h3 { font-size: var(--step-3); }
+.others-head { margin: clamp(48px, 7vw, 80px) 0 18px; font-size: var(--step-2); }
+.others { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.other { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.other .thumb { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 10px 24px rgba(91, 22, 38, .16); margin: 0; }
+.other .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.other .thumb.contain img { object-fit: contain; padding: 8px; }
+.other .thumb.fig { display: grid; place-items: center; background: #2a0f16; }
+.other .thumb.fig img { width: 72px; height: 72px; }
+.other h4 { margin: 0; font-size: var(--step-1); font-weight: 600; line-height: 1.25; }
+.other p { color: var(--ink-soft); font-size: .95rem; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.skill-col { background: var(--card); border-radius: var(--radius-big); padding: 24px; box-shadow: inset 0 0 0 2px var(--line); display: grid; gap: 12px; align-content: start; }
+.skill-col h3 { font-size: var(--step-2); }
+.skill-col > p { color: var(--ink-soft); font-size: .95rem; }
+.skill-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.skill-col li { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--line); }
+.skill-col li:last-child { border-bottom: 0; padding-bottom: 0; }
+.skill-col li b { font-weight: 600; }
+.skill-col li span { color: var(--ink-soft); font-size: .95rem; }
+.grow-skills { margin-top: 16px; border-radius: var(--radius-big); padding: 24px; background: var(--wine); color: var(--on-wine); display: grid; gap: 14px; }
+.grow-skills h3 { font-size: var(--step-2); color: var(--sun); }
+.grow-skills ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grow-skills li { display: grid; gap: 4px; }
+.grow-skills li b { font-size: var(--step-1); }
+.grow-skills li span { color: var(--wine-soft); font-size: .95rem; }
+
+.pending {
+  border-radius: var(--radius-big); border: 2px dashed var(--line); padding: clamp(24px, 4vw, 36px);
+  display: grid; gap: 10px; max-width: 820px; background: color-mix(in srgb, var(--card) 60%, transparent);
+}
+.pending b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); }
+.pending p { color: var(--ink-soft); }
+
+.growth-line { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 900px; }
+.growth-line li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 22px 0; border-top: 1.5px dashed var(--line); }
+.growth-line li:last-child { border-bottom: 1.5px dashed var(--line); }
+.growth-line .when { font-weight: 600; color: var(--ink-soft); }
+.growth-line h3 { font-size: var(--step-1); margin-bottom: 6px; }
+.growth-line p { color: var(--ink-soft); }
+.growth-line .shows { color: var(--ink); margin-top: 6px; }
+
+.pf-foot { background: var(--wine); color: var(--on-wine); padding-block: 48px 32px; }
+.pf-foot .wrap { display: grid; gap: 18px; }
+.pf-foot h2 { font-size: var(--step-3); }
+.pf-foot p { color: var(--wine-soft); max-width: 60ch; }
+.pf-foot .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.pf-foot .btn-ghost { color: var(--on-wine); box-shadow: inset 0 0 0 2px var(--on-wine); }
+.pf-foot small { color: var(--wine-soft); }
+
+@media (max-width: 900px) {
+  .cover-grid, .two-col, .via-cols, .feature { grid-template-columns: 1fr; }
+  .stage-notes { grid-template-columns: 1fr 1fr; }
+  .others { grid-template-columns: 1fr 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .grow-skills ul { grid-template-columns: 1fr; }
+  .about-pic { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .toc, .stage-notes, .ach-sig, .others { grid-template-columns: 1fr; }
+  .reflect { padding: 64px 20px 22px; }
+  .reflect .sun-mark { top: 22px; left: 20px; }
+  .growth-line li { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="nav-inner" aria-label="Portfolio">
+      <a class="mark" href="#top" aria-label="Back to the top of the portfolio">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#5b1626"/>
+          <text x="20" y="27" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="17" fill="#f2d830">BG</text>
+        </svg>
+        <span>Benjamin Matthew R. Guiam</span>
+      </a>
+      <ul class="pf-nav-links">
+        <li><a href="#part-1">Part 1</a></li>
+        <li><a href="#part-2">Part 2</a></li>
+      </ul>
+      <a class="btn btn-primary" href="index.html">My website</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero pf-cover" id="top">
+    <div class="wrap">
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <p class="cover-kicker">Digital Portfolio · IR001 Self-Development · CIIT</p>
+          <h1>Who I am, and who I'm becoming</h1>
+          <p class="cover-lede">I'm Benjamin Matthew R. Guiam, a first-year Gamification and Design student. This portfolio looks back at what shaped me and forward at where I want to go.</p>
+          <div class="toc">
+            <div class="toc-part">
+              <h2><a href="#part-1">Part 1: Personal Portfolio</a></h2>
+              <ol>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#education">Educational Background</a></li>
+                <li><a href="#strengths">Strengths and Weaknesses</a></li>
+                <li><a href="#values">Values and Guiding Principles</a></li>
+                <li><a href="#vision">Vision and Mission</a></li>
+                <li><a href="#achievements">Achievements and Milestones</a></li>
+                <li><a href="#best-works">Best Works</a></li>
+              </ol>
+            </div>
+            <div class="toc-part">
+              <h2><a href="#part-2">Part 2: Competence Portfolio</a></h2>
+              <ol>
+                <li><a href="#skills">Skills Inventory</a></li>
+                <li><a href="#goals">Personal and Professional Goals</a></li>
+                <li><a href="#framework">Goal-Setting Framework</a></li>
+                <li><a href="#life-map">Life Map</a></li>
+                <li><a href="#growth">Evidence of Growth</a></li>
+                <li><a href="#challenges">Overcoming Challenges</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="doorway">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="frame">
+            <img src="assets/benjamin.webp" width="848" height="1264" alt="Benjamin smiling in a red graduation gown and silver Batch 2026 stole, holding his cap.">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PART 1 ===================== -->
+  <div class="part-band" id="part-1">
+    <div class="wrap">
+      <p class="part-no">Part 1</p>
+      <h2>Personal Portfolio</h2>
+      <p>Who I am today, and the people, places and mistakes that made me this way.</p>
+    </div>
+  </div>
+
+  <section class="pf-section" id="about">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">1 · About Me</span>
+        <h2>Hi, I'm Benjamin.</h2>
+      </div>
+      <div class="two-col">
+        <figure class="about-pic">
+          <img src="assets/benjamin-about.webp" width="1000" height="1000" alt="Benjamin in profile, wearing glasses, a dark suit and tie." loading="lazy">
+        </figure>
+        <div class="prose">
+          <p><b>My personality.</b> I'm someone who puts being helpful and kind first. I value real connection with people, and I try to be the person others can come to when they need someone to listen.</p>
+          <p><b>My interests.</b> When I'm not studying, I'm drawing, playing video games, reading comics or watching movies. Stories pull me in, whether they're in a game, a comic or a film.</p>
+          <p><b>My passion.</b> I'm taking a BS in Entertainment &amp; Multimedia Computing at CIIT, majoring in Gamification and Design. I want to take the things I love about games and stories and use them to make experiences that bring people together.</p>
+        </div>
+      </div>
+
+      <div class="story" style="margin-top: clamp(32px, 5vw, 56px);">
+        <h3>A friendship that taught me the most</h3>
+        <p>My first best friend and I were friends for eight years. We spent a lot of time together, especially during quarantine. Then she trusted me with a secret that mattered to her, and I broke my promise to keep it. I also did other immature and embarrassing things that hurt her emotionally, and in the end we drifted apart.</p>
+        <p class="lesson">Losing that friendship was my own doing, and it changed how I treat people.</p>
+      </div>
+
+      <div class="reflect">
+        <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <h3>Reflection</h3>
+        <p>That friendship taught me that kindness isn't only about what I do for people. It's also about what I choose not to say and do. Since then, I've become much more aware of my words and actions around others.</p>
+        <p>It also made my value of being supportive and kind something I hold on purpose, not just a personality trait. I cherish the relationships I have now more because I know what it feels like to lose one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section edu" id="education">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">2 · Educational Background</span>
+        <h2>Four schools' worth of growing up</h2>
+        <p>Where I studied, and what each stage taught me about myself.</p>
+      </div>
+      <ol class="timeline">
+        <li class="stop">
+          <img class="stop-logo" src="assets/schools/claret.webp" width="64" height="64" alt="Claret School of Quezon City logo" loading="lazy">
+          <span class="when">Grades 1 to 3 · 2014 to 2017</span>
+          <h3>Claret School of Quezon City</h3>
+          <p>Elementary</p>
+        </li>
+        <li class="stop">
+          <img class="stop-logo" src="assets/schools/torch-of-life.webp" width="64" height="64" alt="Torch of Life Academy logo" loading="lazy">
+          <span class="when">Grades 4 to 10 · 2017 to 2024</span>
+          <h3>Torch of Life Academy</h3>
+          <p>Elementary and junior high school</p>
+          <span class="badge">Honor student, Grade 10</span>
+        </li>
+        <li class="stop">
+          <img class="stop-logo" src="assets/schools/claret.webp" width="64" height="64" alt="Claret School of Quezon City logo" loading="lazy">
+          <span class="when">Grades 11 and 12 · 2024 to 2026</span>
+          <h3>Claret School of Quezon City</h3>
+          <p>Senior high school</p>
+          <span class="badge">3 awards</span>
+        </li>
+        <li class="stop">
+          <img class="stop-logo" src="assets/schools/ciit.webp" width="64" height="64" alt="CIIT logo" loading="lazy">
+          <span class="when">Now · 1st year</span>
+          <h3>CIIT College of Innovation and Integrated Technology</h3>
+          <p>BS Entertainment &amp; Multimedia Computing, major in Gamification and Design</p>
+        </li>
+      </ol>
+      <ul class="stage-notes" aria-label="What each stage taught me">
+        <li><b>Starting out</b><p>My first years of school, where I first learned how to be a student and a classmate.</p></li>
+        <li><b>Adapting</b><p>Moving to a new school taught me to adjust to new people and places. Seven years later, I finished Grade 10 as an honor student.</p></li>
+        <li><b>Coming back</b><p>Returning to Claret pushed me into research and public speaking, and both earned recognition I didn't expect.</p></li>
+        <li><b>Choosing my path</b><p>At CIIT, I'm finally studying what I love: games, design and the people who play them.</p></li>
+      </ul>
+      <div class="reflect">
+        <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <h3>Reflection</h3>
+        <p>Changing schools twice taught me that I can start over and still find my place. That's where my adaptability comes from. Senior high showed me I can do more than I think, like presenting a talk in front of an audience and winning awards for research.</p>
+        <p>Each school added something, and together they led me to a course that finally matches who I am.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="strengths">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">3 · Strengths and Weaknesses</span>
+        <h2>What I lead with, and where I'm still growing</h2>
+        <p>From my VIA Character Strengths Survey, which ranks 24 character strengths from strongest to least developed.</p>
+      </div>
+      <div class="via-cols">
+        <div>
+          <h3 class="col-title">My top 5 strengths</h3>
+          <ul class="via-list">
+            <li><span class="r">1</span><div><h4>Kindness <small>Humanity</small></h4><p>Doing favors and good deeds for others; helping them; taking care of them.</p></div></li>
+            <li><span class="r">2</span><div><h4>Love <small>Humanity</small></h4><p>Valuing close relationships, especially those where sharing and caring go both ways.</p></div></li>
+            <li><span class="r">3</span><div><h4>Appreciation of Beauty &amp; Excellence <small>Transcendence</small></h4><p>Noticing beauty and skill in everything, from nature to art to science.</p></div></li>
+            <li><span class="r">4</span><div><h4>Teamwork <small>Justice</small></h4><p>Working well in a group, being loyal to it and doing my share.</p></div></li>
+            <li><span class="r">5</span><div><h4>Fairness <small>Justice</small></h4><p>Treating everyone the same and giving everyone a fair chance.</p></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="col-title">Areas I want to improve</h3>
+          <ul class="via-list low">
+            <li><span class="r">21</span><div><h4>Spirituality</h4><p>Having clear beliefs about the meaning and purpose of life.</p></div></li>
+            <li><span class="r">22</span><div><h4>Creativity</h4><p>Thinking of new and better ways to do things.</p></div></li>
+            <li><span class="r">23</span><div><h4>Bravery</h4><p>Not shrinking from challenges, and speaking up for what's right.</p></div></li>
+            <li><span class="r">24</span><div><h4>Leadership</h4><p>Getting a group to work together and seeing that things get done.</p></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="reflect">
+        <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <h3>Reflection</h3>
+        <p>My top two strengths, Kindness and Love, are both about people, and that matches how I see myself. But my lost friendship showed me that a strength only matters if I live it consistently, even when it's hard.</p>
+        <p>Leadership is my lowest strength, yet my Claret Talks presentation was about what makes an effective leader. Researching it showed me that leadership is a set of habits I can learn: being supportive, trustworthy, accountable and confident. Bravery and creativity are next to it on my list, and I want to work on all three.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section values" id="values">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">4 · Personal Values and Guiding Principles</span>
+        <h2>The five things I try to live by</h2>
+      </div>
+      <ul class="val-list">
+        <li class="val"><h3><i aria-hidden="true"></i>Kindness</h3><p>I believe in treating others with kindness and making people feel welcomed, appreciated and comfortable, even through the smallest gestures.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Empathy</h3><p>I value understanding other people's feelings and perspectives, and I try to be someone others can approach when they need someone to listen.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Loyalty</h3><p>I believe in standing by the people I care about, building meaningful friendships, and being someone others can depend on.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Humility</h3><p>I believe in staying grounded, admitting I still have room to grow, and treating everyone with equal respect regardless of their background or achievements.</p></li>
+        <li class="val"><h3><i aria-hidden="true"></i>Personal growth</h3><p>I value becoming a better version of myself, learning from my experiences, accepting my shortcomings, and working toward the person I want to be.</p></li>
+      </ul>
+      <div class="reflect">
+        <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <h3>Reflection</h3>
+        <p>Loyalty is on this list because I once failed at it. Breaking my friend's trust taught me how much a kept promise is worth, and now I think before I share anything someone tells me.</p>
+        <p>These values guide my choices in small, everyday ways: how I talk to classmates, how I act in group work, and how I treat people who can't do anything for me. Humility and personal growth remind me that I'm not finished yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="vision">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">5 · Personal Vision and Mission</span>
+        <h2>The person I want to become</h2>
+      </div>
+      <div class="vm-grid">
+        <article class="vm vm-vision">
+          <h3 class="label">My vision</h3>
+          <blockquote>“To become a kind, dependable, and inspiring person who makes a positive difference in the lives of others, creating an environment where everyone feels safe, valued, and accepted.”</blockquote>
+        </article>
+        <article class="vm vm-mission">
+          <h3 class="label">My mission</h3>
+          <blockquote>“To lead with kindness, empathy, and humility while continuously improving myself, building meaningful relationships, and offering support to those around me.”</blockquote>
+        </article>
+      </div>
+      <div class="reflect">
+        <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <h3>What this means to me</h3>
+        <p>My vision is about the kind of person I want to be for others: someone people feel safe around. My mission is how I get there, one day at a time, through kindness, empathy and humility.</p>
+        <p>I also want this to shape my future work. A good game makes players feel welcome and valued, which is the same environment my vision describes. My mission also says "lead", and with leadership as my lowest strength, that word is a reminder of what I still need to work on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section edu" id="achievements">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">6 · Achievements and Milestones</span>
+        <h2>Moments that showed me what I can do</h2>
+      </div>
+      <div class="ach-sig">
+        <article>
+          <span class="when">Grade 10 · Torch of Life Academy</span>
+          <h3>Honor student</h3>
+          <p class="why">Proof that steady effort over a whole school year adds up.</p>
+        </article>
+        <article>
+          <span class="when">Grade 11 · Claret School of Quezon City</span>
+          <h3>E-Talks Special Recognition Award</h3>
+          <p class="why">Recognition for speaking in front of others, which builds the bravery I want to grow.</p>
+        </article>
+        <article>
+          <span class="when">Grade 11 · Practical Research 1</span>
+          <h3>Best Research</h3>
+          <p class="why">My first research recognition, for seeing a long project through to the end.</p>
+        </article>
+        <article>
+          <span class="when">Grade 12 · Practical Research 2</span>
+          <h3>Best in Research</h3>
+          <p class="why">Earning it again a year later showed me the first one wasn't luck.</p>
+        </article>
+        <article>
+          <span class="when">2026 · Claret School of Quezon City</span>
+          <h3>Senior high graduate, Batch 2026</h3>
+          <p class="why">The end of my time at Claret, and the start of studying what I love.</p>
+        </article>
+        <article>
+          <span class="when">2026 · CIIT</span>
+          <h3>Started Gamification and Design</h3>
+          <p class="why">The first step toward a career in making games.</p>
+        </article>
+      </div>
+      <div class="reflect">
+        <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <h3>Reflection</h3>
+        <p>Most of my achievements came from things outside my comfort zone: research, interviews and public speaking. They remind me that the areas I feel least sure about can become the ones I'm recognized for, if I keep showing up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="best-works">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">7 · Best Works and Creative Outputs</span>
+        <h2>My best work: Odysseus</h2>
+      </div>
+      <div class="feature">
+        <div class="feature-img">
+          <img src="assets/odysseus-card.webp" width="820" height="1061" alt="Trading card titled Odysseus featuring Benjamin in his graduation gown, with core attributes, special abilities and the motto With a Gentle Heart Comes a Strong Purpose." loading="lazy">
+        </div>
+        <div class="feature-copy">
+          <span class="tag-pill">IR001 project · Made in Canva</span>
+          <h3>Myself as a trading card</h3>
+          <p>For IR001, I turned myself into a collectible character card named Odysseus. I gave myself three core attributes (Kindness, Perseverance and Adaptability), three special abilities (Gentle Heart, Unbreakable Resolve and Adaptable Mind), and a motto: <b>"With a Gentle Heart Comes a Strong Purpose."</b></p>
+          <p>Making it meant asking myself hard questions. What are my real strengths? Where am I honest about my limits? I gave Adaptability four stars instead of five because I'm still learning it.</p>
+          <div class="reflect" style="margin-top: 4px;">
+            <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <h3>Why it's my best work</h3>
+            <p>It's the one project that is completely about me, and it mixes self-reflection with game design, which is what I want to study. Its motto became the idea behind my website and this portfolio.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="others-head">Other creative outputs</h3>
+      <div class="others">
+        <div class="other">
+          <figure class="thumb contain"><img src="assets/drawings/drawing-1.webp" alt="Colored drawing of Ahsoka Tano." loading="lazy"></figure>
+          <h4>My drawings</h4>
+          <p>Characters I love, drawn by hand and colored. Drawing is how I relax and practice seeing detail.</p>
+        </div>
+        <div class="other">
+          <figure class="thumb"><img src="assets/claret-talks/slide-1-thumb.webp" alt="Claret Talks title slide: Addressing Leadership Abuse in an Ethical Workspace." loading="lazy"></figure>
+          <h4>Claret Talks 2024</h4>
+          <p>A talk on leadership abuse and what makes an effective leader, presented to an audience in Grade 11.</p>
+        </div>
+        <div class="other">
+          <figure class="thumb"><img src="assets/projects/salamanders-fragrance.webp" alt="Salamanders Fragrance About page." loading="lazy"></figure>
+          <h4>Salamanders Fragrance</h4>
+          <p>A Grade 11 brand website mixing fragrance with financial literacy.</p>
+        </div>
+        <div class="other">
+          <figure class="thumb fig"><img src="assets/tools/figma.webp" alt="" loading="lazy"></figure>
+          <h4>Grade 11 PETA app prototype</h4>
+          <p>A clickable app prototype I designed in Figma. <a href="https://www.figma.com/proto/FYo6rXgHQH0ZGJ7jyU75J6/GUIAM_PETA?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;t=0NVGB0z7V6TCeriv-1" target="_blank" rel="noopener">Open it in Figma</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PART 2 ===================== -->
+  <div class="part-band" id="part-2">
+    <div class="wrap">
+      <p class="part-no">Part 2</p>
+      <h2>Competence Portfolio</h2>
+      <p>What I can do, what I want to achieve, and how I plan to turn those goals into action.</p>
+    </div>
+  </div>
+
+  <section class="pf-section" id="skills">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">1 · Skills Inventory</span>
+        <h2>What I bring today</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-col">
+          <h3>Personal</h3>
+          <p>How I manage myself.</p>
+          <ul>
+            <li><b>Perseverance</b><span>I keep going on long projects, like research papers, until they're done.</span></li>
+            <li><b>Adaptability</b><span>I've adjusted to new schools, new people and new subjects.</span></li>
+            <li><b>Self-awareness</b><span>I learn from my mistakes and think about how my actions affect others.</span></li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Interpersonal</h3>
+          <p>How I work with people.</p>
+          <ul>
+            <li><b>Empathy and listening</b><span>People come to me when they need someone to talk to.</span></li>
+            <li><b>Teamwork</b><span>One of my top 5 VIA strengths. I do my share and stay loyal to my group.</span></li>
+            <li><b>Public speaking</b><span>Presented at Claret Talks and was recognized at E-Talks.</span></li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Professional</h3>
+          <p>Tools and skills for my future career.</p>
+          <ul>
+            <li><b>Research</b><span>Two research awards in Practical Research 1 and 2.</span></li>
+            <li><b>Drawing and digital art</b><span>Hand drawing, plus Procreate for digital work.</span></li>
+            <li><b>Design tools</b><span>Figma for app prototypes, Canva for slides and graphics, CapCut for video editing.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="grow-skills">
+        <h3>Competencies I want to strengthen</h3>
+        <ul>
+          <li><b>Leadership</b><span>My lowest VIA strength. I want to practice by leading a group project instead of only supporting one.</span></li>
+          <li><b>Bravery</b><span>Speaking up for my own ideas, not just supporting other people's.</span></li>
+          <li><b>Creativity</b><span>Coming up with original ideas, which matters a lot in game design.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section edu" id="goals">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">2 · Personal and Professional Goals</span>
+        <h2>Where I'm headed</h2>
+      </div>
+      <div class="pending">
+        <b>In progress</b>
+        <p>My short-term goals and my 5-, 10- and 15-year goals are being written and will appear here soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="framework">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">3 · Goal-Setting Framework</span>
+        <h2>Making my goals SMART</h2>
+      </div>
+      <div class="pending">
+        <b>In progress</b>
+        <p>Each goal will be broken down into Specific, Measurable, Achievable, Relevant and Time-bound steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="life-map">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">4 · Life Map</span>
+        <h2>My life, mapped out</h2>
+      </div>
+      <div class="pending">
+        <b>In progress</b>
+        <p>A visual map of my dreams and the road from today to 15 years from now.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section edu" id="growth">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">5 · Evidence of Personal Growth</span>
+        <h2>How my work has changed</h2>
+        <p>My projects, in order, and what each one shows about how I've grown.</p>
+      </div>
+      <ol class="growth-line">
+        <li>
+          <span class="when">Grade 10</span>
+          <div><h3>Honor student at Torch of Life Academy</h3><p>Consistent effort across a full school year.</p><p class="shows"><b>Shows:</b> discipline and perseverance.</p></div>
+        </li>
+        <li>
+          <span class="when">Grade 11</span>
+          <div><h3>Claret Talks 2024 and E-Talks</h3><p>Researching and presenting on leadership in front of an audience.</p><p class="shows"><b>Shows:</b> I can speak up, even though bravery isn't my strongest trait.</p></div>
+        </li>
+        <li>
+          <span class="when">Grade 11</span>
+          <div><h3>Salamanders Fragrance and the Figma PETA prototype</h3><p>My first brand website and my first app prototype.</p><p class="shows"><b>Shows:</b> my first real steps into design, which led me to my course.</p></div>
+        </li>
+        <li>
+          <span class="when">Grades 11 and 12</span>
+          <div><h3>Two research awards</h3><p>Best Research in Practical Research 1, then Best in Research in Practical Research 2.</p><p class="shows"><b>Shows:</b> I can repeat success, not just reach it once.</p></div>
+        </li>
+        <li>
+          <span class="when">1st year, CIIT</span>
+          <div><h3>Odysseus trading card (IR001)</h3><p>Designing a game-style card out of my own strengths and weaknesses.</p><p class="shows"><b>Shows:</b> I've combined self-reflection with game design, the field I'm building my future in.</p></div>
+        </li>
+      </ol>
+      <div class="reflect">
+        <svg class="sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <h3>Reflection</h3>
+        <p>Looking at my work in order, I can see myself moving from doing what was assigned to making things that are personal. My early projects were about topics. My latest one is about me. That shift is the clearest sign of growth I have.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="challenges">
+    <div class="wrap">
+      <div class="pf-head">
+        <span class="no">6 · Overcoming Challenges</span>
+        <h2>When things get hard</h2>
+      </div>
+      <div class="pending">
+        <b>In progress</b>
+        <p>The obstacles I expect, how I'll handle setbacks, and who I'll turn to for support.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pf-foot">
+  <div class="wrap">
+    <h2>Still growing.</h2>
+    <p>This portfolio is a living document. I'll keep updating it as I finish new projects, reach new goals and learn more about myself.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="index.html">Visit my website</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/odyzzeuz233/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/benjaminmatthew.guiam" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <small>© 2026 Benjamin Matthew R. Guiam · With a gentle heart comes a strong purpose.</small>
+  </div>
+</footer>
+</body>
+</html>
