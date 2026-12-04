@@ -653,7 +653,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 .stop-map p { color: var(--ink-soft); font-size: .95rem; }
 .board-head { margin: clamp(44px, 6vw, 72px) 0 16px; font-size: var(--step-2); }
 .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 300px 300px; gap: 14px;
-  grid-template-areas: "me games world art" "me card word word"; }
+  grid-template-areas: "me games world art" "me card card word"; }
 .board figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--wine); }
 .board img { width: 100%; height: 100%; object-fit: cover; }
 .board .paper { background: #ffffff; }
@@ -661,9 +661,9 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 .board figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; width: fit-content; max-width: calc(100% - 20px); background: rgba(42, 15, 22, .82); color: #fff4ee; padding: 4px 12px; border-radius: 999px; font-size: var(--step--1); font-weight: 600; }
 .b-1 { grid-area: me; } .b-2 { grid-area: games; } .b-3 { grid-area: world; } .b-4 { grid-area: art; } .b-5 { grid-area: card; } .b-6 { grid-area: word; }
 .b-1 img { object-position: 38% 30%; }
-.b-5 img { object-position: 50% 12%; }
+.b-5 img { object-position: 50% 45%; }
 .board .word { display: grid; place-items: center; padding: 20px; background: var(--sun); color: #2a0f16; text-align: center; }
-.board .word b { font-family: var(--display); font-weight: 400; font-size: var(--step-3); line-height: 1.15; max-width: 16ch; }
+.board .word b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); line-height: 1.2; }
 .ch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ch-card { background: var(--card); border-radius: var(--radius-big); padding: 24px; box-shadow: inset 0 0 0 2px var(--line); display: grid; gap: 8px; align-content: start; }
 .ch-card h3 { font-size: var(--step-2); margin-bottom: 4px; }
@@ -676,14 +676,15 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .goal-cards, .ch-grid { grid-template-columns: 1fr; }
   .life-road { grid-template-columns: 1fr 1fr 1fr; row-gap: 28px; }
   .life-road::before { display: none; }
-  .board { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 240px); grid-template-areas: "me games" "me world" "art card" "word word"; }
+  .board { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 240px); grid-template-areas: "me games" "me world" "art word" "card card"; }
 }
 @media (max-width: 560px) {
   .life-road { grid-template-columns: 1fr; gap: 0; }
   .stop-map:not(:last-child)::after { content: ""; position: absolute; left: 30px; top: 70px; bottom: 4px; border-left: 4px dashed color-mix(in srgb, var(--coral) 70%, transparent); }
   .stop-map { grid-template-columns: 64px 1fr; column-gap: 16px; padding-bottom: 22px; }
   .stop-map .map-ic { grid-row: span 3; margin-bottom: 0; }
-  .board { grid-template-rows: repeat(3, 210px) auto; }
+  .board { grid-template-rows: repeat(3, 210px) 190px; }
+  .board .word b { font-size: var(--step-1); }
   .board .word { padding: 22px; }
 }
 </style>
@@ -1217,10 +1218,10 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
       <h3 class="board-head">My vision board</h3>
       <div class="board">
         <figure class="b-1"><img src="assets/benjamin-about.webp" alt="Benjamin in a suit, looking ahead." loading="lazy"><figcaption>The person I'm becoming</figcaption></figure>
-        <figure class="b-2"><img src="assets/games/fallout-4.webp" alt="Fallout 4 cover art." loading="lazy"><figcaption>Games that made me want to make games</figcaption></figure>
+        <figure class="b-2"><img src="assets/games/fallout-4.webp" alt="Fallout 4 cover art." loading="lazy"><figcaption>What inspired me to make a game</figcaption></figure>
         <figure class="b-3"><img src="assets/games/ac-odyssey.webp" alt="Assassin's Creed Odyssey cover art." loading="lazy"><figcaption>Worlds worth exploring</figcaption></figure>
         <figure class="b-4 paper"><img src="assets/drawings/drawing-5.webp" alt="Benjamin's colored drawing of the Warden from For Honor." loading="lazy"><figcaption>My own art, in my own games</figcaption></figure>
-        <figure class="b-5"><img src="assets/odysseus-card.webp" alt="Benjamin's Odysseus trading card." loading="lazy"><figcaption>Gentle heart, strong purpose</figcaption></figure>
+        <figure class="b-5"><img src="assets/family.webp" width="1200" height="576" alt="Benjamin smiling with his family at a dinner table." loading="lazy"><figcaption>Make my family proud</figcaption></figure>
         <figure class="b-6 word"><b>Make games that make people feel welcome.</b></figure>
       </div>
     </div>
