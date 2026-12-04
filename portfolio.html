@@ -495,6 +495,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 }
 
 /* Portfolio pages */
+#life-map .wrap { max-width: 1320px; }
 .others-lede { color: var(--ink-soft); font-size: var(--step-1); margin: -6px 0 clamp(24px, 4vw, 40px); max-width: 60ch; }
 .drawings .pick:first-child .cover { outline: none; }
 .feature-img .zoom { display: block; height: auto; }
@@ -651,7 +652,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 .stop-map h3 { font-size: var(--step-1); line-height: 1.2; }
 .stop-map p { color: var(--ink-soft); font-size: .95rem; }
 .board-head { margin: clamp(44px, 6vw, 72px) 0 16px; font-size: var(--step-2); }
-.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 210px 210px; gap: 12px;
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 300px 300px; gap: 14px;
   grid-template-areas: "me games world art" "me card word word"; }
 .board figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--wine); }
 .board img { width: 100%; height: 100%; object-fit: cover; }
@@ -662,7 +663,7 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
 .b-1 img { object-position: 38% 30%; }
 .b-5 img { object-position: 50% 12%; }
 .board .word { display: grid; place-items: center; padding: 20px; background: var(--sun); color: #2a0f16; text-align: center; }
-.board .word b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); line-height: 1.2; }
+.board .word b { font-family: var(--display); font-weight: 400; font-size: var(--step-3); line-height: 1.15; max-width: 16ch; }
 .ch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ch-card { background: var(--card); border-radius: var(--radius-big); padding: 24px; box-shadow: inset 0 0 0 2px var(--line); display: grid; gap: 8px; align-content: start; }
 .ch-card h3 { font-size: var(--step-2); margin-bottom: 4px; }
@@ -675,14 +676,14 @@ a.link-card:hover { background: rgba(255, 244, 238, .14); }
   .goal-cards, .ch-grid { grid-template-columns: 1fr; }
   .life-road { grid-template-columns: 1fr 1fr 1fr; row-gap: 28px; }
   .life-road::before { display: none; }
-  .board { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 180px); grid-template-areas: "me games" "me world" "art card" "word word"; }
+  .board { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 240px); grid-template-areas: "me games" "me world" "art card" "word word"; }
 }
 @media (max-width: 560px) {
   .life-road { grid-template-columns: 1fr; gap: 0; }
   .stop-map:not(:last-child)::after { content: ""; position: absolute; left: 30px; top: 70px; bottom: 4px; border-left: 4px dashed color-mix(in srgb, var(--coral) 70%, transparent); }
   .stop-map { grid-template-columns: 64px 1fr; column-gap: 16px; padding-bottom: 22px; }
   .stop-map .map-ic { grid-row: span 3; margin-bottom: 0; }
-  .board { grid-template-rows: repeat(3, 160px) auto; }
+  .board { grid-template-rows: repeat(3, 210px) auto; }
   .board .word { padding: 22px; }
 }
 </style>
